@@ -1,0 +1,23 @@
+# ==================================================
+# Smart-Booking - Python Project Configuration
+# ==================================================
+
+[project]
+name = "smart-booking"
+version = "0.1.0"
+description = "Hotel booking cancellation prediction system"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+
+# ==================================================
+# Pytest Configuration
+# ==================================================
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers --strict-config"
