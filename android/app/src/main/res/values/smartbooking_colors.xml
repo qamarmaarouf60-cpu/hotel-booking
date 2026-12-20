@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Couleurs principales -->
+    <color name="sb_primary">#11253D</color>
+    <color name="sb_gold">#90631C</color>
+    <color name="sb_gold_light">#D4B477</color>
+
+    <!-- Arrière-plans -->
+    <color name="sb_background">#F8F6F0</color>
+    <color name="sb_surface">#FFFFFF</color>
+    <color name="sb_border">#DEDCD6</color>
+
+    <!-- Textes -->
+    <color name="sb_text_primary">#11253D</color>
+    <color name="sb_text_secondary">#64748B</color>
+    <color name="sb_white">#FFFFFF</color>
+
+    <!-- Niveaux de risque -->
+    <color name="sb_risk_low">#258344</color>
+    <color name="sb_risk_medium">#B47713</color>
+    <color name="sb_risk_high">#C62828</color>
+
+    <color name="sb_risk_low_bg">#E8F5E9</color>
+    <color name="sb_risk_medium_bg">#FFF3DB</color>
+    <color name="sb_risk_high_bg">#FDE8E7</color>
+
+</resources>

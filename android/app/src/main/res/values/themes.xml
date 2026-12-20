@@ -1,9 +1,37 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.SmartBooking" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.SmartBooking"
+        parent="Theme.Material3.Light.NoActionBar">
+
+        <!-- Couleurs principales -->
+        <item name="colorPrimary">@color/sb_primary</item>
+        <item name="colorOnPrimary">@color/sb_white</item>
+
+        <item name="colorSecondary">@color/sb_gold</item>
+        <item name="colorOnSecondary">@color/sb_white</item>
+
+        <!-- Arrière-plans -->
+        <item name="android:windowBackground">@color/sb_background</item>
+        <item name="android:colorBackground">@color/sb_background</item>
+        <item name="colorSurface">@color/sb_surface</item>
+        <item name="colorOnSurface">@color/sb_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/sb_text_secondary</item>
+        <item name="colorOutline">@color/sb_border</item>
+
+        <!-- Erreurs -->
+        <item name="colorError">@color/sb_risk_high</item>
+
+        <!-- Police générale -->
+        <item name="android:fontFamily">sans-serif</item>
+
+        <!-- Barres système -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
     </style>
 
-    <style name="Theme.SmartBooking" parent="Base.Theme.SmartBooking" />
+    <style name="Theme.SmartBooking"
+        parent="Base.Theme.SmartBooking" />
+
 </resources>
