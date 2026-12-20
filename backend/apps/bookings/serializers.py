@@ -17,6 +17,7 @@ User = get_user_model()
 class ClientSerializer(serializers.ModelSerializer):
 
     class Meta:
+
         model = User
 
         fields = [
@@ -31,6 +32,7 @@ class ClientSerializer(serializers.ModelSerializer):
 class HotelSerializer(serializers.ModelSerializer):
 
     class Meta:
+
         model = Hotel
 
         fields = [
@@ -53,6 +55,7 @@ class RoomSerializer(serializers.ModelSerializer):
     )
 
     class Meta:
+
         model = Room
 
         fields = [
@@ -74,7 +77,8 @@ class ReservationSerializer(serializers.ModelSerializer):
         queryset=User.objects.filter(
             role="client",
             is_active=True
-        )
+        ),
+        required=False
     )
 
     username = serializers.CharField(
@@ -118,6 +122,7 @@ class ReservationSerializer(serializers.ModelSerializer):
     prediction_stale = serializers.SerializerMethodField()
 
     class Meta:
+
         model = Reservation
 
         fields = [
@@ -156,6 +161,25 @@ class ReservationSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
+
+    def get_fields(self):
+
+        fields = super().get_fields()
+
+        request = self.context.get("request")
+
+        if request and getattr(request.user, "role", None) == "client":
+
+            for name in [
+                "risk_level",
+                "probability_percentage",
+                "last_prediction_at",
+                "prediction_stale",
+            ]:
+
+                fields.pop(name, None)
+
+        return fields
 
     def get_client_phone(self, obj):
 
@@ -210,6 +234,49 @@ class ReservationSerializer(serializers.ModelSerializer):
 
         instance = self.instance
 
+        request = self.context.get("request")
+
+        current_user = getattr(request, "user", None)
+
+        role = getattr(current_user, "role", None)
+
+        # Verification du role client
+
+        if role == "client":
+
+            if instance is not None:
+
+                raise serializers.ValidationError(
+                    "Seul un gestionnaire peut modifier une reservation."
+                )
+
+            if (
+                "user" in attrs
+                and attrs["user"].pk != current_user.pk
+            ):
+
+                raise serializers.ValidationError({
+                    "user":
+                        "Vous ne pouvez reserver que pour votre propre compte."
+                })
+
+            if "prediction_id" in attrs:
+
+                raise serializers.ValidationError({
+                    "prediction_id":
+                        "Ce champ est reserve aux gestionnaires."
+                })
+
+            attrs["user"] = current_user
+
+        elif instance is None and "user" not in attrs:
+
+            raise serializers.ValidationError({
+                "user": "Selectionnez un client."
+            })
+
+        # Verification des dates
+
         arrival_date = attrs.get(
             "arrival_date",
             getattr(instance, "arrival_date", None)
@@ -223,6 +290,7 @@ class ReservationSerializer(serializers.ModelSerializer):
         if instance and instance.status in [
             "canceled", "completed"
         ]:
+
             raise serializers.ValidationError(
                 "Cette reservation ne peut plus etre modifiee."
             )
@@ -318,12 +386,15 @@ class ReservationSerializer(serializers.ModelSerializer):
             if isinstance(valeur, (int, float)):
 
                 try:
+
                     identique = isclose(
                         float(ancienne_valeur),
                         float(valeur),
                         abs_tol=0.000001
                     )
+
                 except (TypeError, ValueError):
+
                     identique = False
 
             else:
@@ -331,6 +402,7 @@ class ReservationSerializer(serializers.ModelSerializer):
                 identique = ancienne_valeur == valeur
 
             if not identique:
+
                 differences.append(nom)
 
         if differences:

@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import transaction, OperationalError
+from django.db.models.deletion import ProtectedError
 from django.db.models import Sum, OuterRef, Subquery
 
 from rest_framework import generics, status, serializers
@@ -20,7 +21,11 @@ from .serializers import (
     AvailabilitySerializer,
 )
 
-from .permissions import IsManager
+from .permissions import (
+    IsManager,
+    IsClient,
+    IsOwnerOrManager,
+)
 
 
 User = get_user_model()
@@ -123,18 +128,34 @@ class HotelListView(generics.ListAPIView):
 
     serializer_class = HotelSerializer
 
-    permission_classes = [IsManager]
+    permission_classes = [IsManager | IsClient]
 
-    queryset = Hotel.objects.all().order_by("name")
+    def get_queryset(self):
+
+        queryset = Hotel.objects.all().order_by("name")
+
+        if getattr(self.request.user, "role", None) == "client":
+
+            queryset = queryset.filter(is_active=True)
+
+        return queryset
 
 
 class HotelDetailView(generics.RetrieveAPIView):
 
     serializer_class = HotelSerializer
 
-    permission_classes = [IsManager]
+    permission_classes = [IsManager | IsClient]
 
-    queryset = Hotel.objects.all()
+    def get_queryset(self):
+
+        queryset = Hotel.objects.all()
+
+        if getattr(self.request.user, "role", None) == "client":
+
+            queryset = queryset.filter(is_active=True)
+
+        return queryset
 
 
 # ==========================================
@@ -145,22 +166,42 @@ class HotelRoomListView(generics.ListAPIView):
 
     serializer_class = RoomSerializer
 
-    permission_classes = [IsManager]
+    permission_classes = [IsManager | IsClient]
 
     def get_queryset(self):
 
-        return Room.objects.filter(
+        queryset = Room.objects.filter(
             hotel_id=self.kwargs["hotel_id"]
         ).select_related("hotel").order_by("number")
+
+        if getattr(self.request.user, "role", None) == "client":
+
+            queryset = queryset.filter(
+                is_active=True,
+                hotel__is_active=True
+            )
+
+        return queryset
 
 
 class RoomDetailView(generics.RetrieveAPIView):
 
     serializer_class = RoomSerializer
 
-    permission_classes = [IsManager]
+    permission_classes = [IsManager | IsClient]
 
-    queryset = Room.objects.select_related("hotel")
+    def get_queryset(self):
+
+        queryset = Room.objects.select_related("hotel")
+
+        if getattr(self.request.user, "role", None) == "client":
+
+            queryset = queryset.filter(
+                is_active=True,
+                hotel__is_active=True
+            )
+
+        return queryset
 
 
 # ==========================================
@@ -171,7 +212,7 @@ class AvailableRoomListView(generics.ListAPIView):
 
     serializer_class = RoomSerializer
 
-    permission_classes = [IsManager]
+    permission_classes = [IsManager | IsClient]
 
     def get_queryset(self):
 
@@ -217,7 +258,7 @@ class ReservationListView(generics.ListAPIView):
 
     serializer_class = ReservationSerializer
 
-    permission_classes = [IsManager]
+    permission_classes = [IsManager | IsClient]
 
     def get_queryset(self):
 
@@ -230,6 +271,19 @@ class ReservationListView(generics.ListAPIView):
         params = filtre.validated_data
 
         reservations = reservations_avec_risque()
+
+        if getattr(self.request.user, "role", None) == "client":
+
+            reservations = reservations.filter(
+                user=self.request.user
+            )
+
+            if "risk_level" in params:
+
+                raise serializers.ValidationError({
+                    "risk_level":
+                        "Ce filtre est reserve aux gestionnaires."
+                })
 
         if "status" in params:
 
@@ -259,7 +313,7 @@ class ReservationListView(generics.ListAPIView):
 
 
 # ==========================================
-# CREATION PAR LE MANAGER
+# CREATION D'UNE RESERVATION
 # ==========================================
 
 class ReservationCreateView(
@@ -269,7 +323,7 @@ class ReservationCreateView(
 
     serializer_class = ReservationSerializer
 
-    permission_classes = [IsManager]
+    permission_classes = [IsManager | IsClient]
 
     @transaction.atomic
     def create(self, request, *args, **kwargs):
@@ -280,7 +334,16 @@ class ReservationCreateView(
 
     def perform_create(self, serializer):
 
-        serializer.save(status="pending")
+        if self.request.user.role == "client":
+
+            serializer.save(
+                user=self.request.user,
+                status="pending"
+            )
+
+        else:
+
+            serializer.save(status="pending")
 
 
 # ==========================================
@@ -304,9 +367,27 @@ class ReservationDetailView(
         "options",
     ]
 
+    def get_permissions(self):
+
+        if self.request.method in [
+            "GET", "HEAD", "OPTIONS"
+        ]:
+
+            return [IsOwnerOrManager()]
+
+        return [IsManager()]
+
     def get_queryset(self):
 
-        return reservations_avec_risque()
+        reservations = reservations_avec_risque()
+
+        if getattr(self.request.user, "role", None) == "client":
+
+            reservations = reservations.filter(
+                user=self.request.user
+            )
+
+        return reservations
 
     @transaction.atomic
     def update(self, request, *args, **kwargs):
@@ -318,15 +399,45 @@ class ReservationDetailView(
     @transaction.atomic
     def destroy(self, request, *args, **kwargs):
 
-        return super().destroy(
-            request, *args, **kwargs
+        reservation = self.get_object()
+
+        if reservation.status != "canceled":
+
+            return Response(
+                {
+                    "detail":
+                        "Seule une reservation annulee peut etre supprimee."
+                },
+                status=status.HTTP_409_CONFLICT
+            )
+
+        if reservation.predictions.exists():
+
+            return Response(
+                {
+                    "detail":
+                        "Suppression impossible : historique ML a conserver."
+                },
+                status=status.HTTP_409_CONFLICT
+            )
+
+        try:
+
+            reservation.delete()
+
+        except ProtectedError:
+
+            return Response(
+                {
+                    "detail":
+                        "Suppression impossible : donnees liees a conserver."
+                },
+                status=status.HTTP_409_CONFLICT
+            )
+
+        return Response(
+            status=status.HTTP_204_NO_CONTENT
         )
-
-    def perform_destroy(self, instance):
-
-        instance.predictions.all().delete()
-
-        instance.delete()
 
 
 # ==========================================
@@ -367,7 +478,10 @@ class ReservationStatusView(
         if new_status not in transitions[reservation.status]:
 
             return Response(
-                {"detail": "Changement de statut impossible."},
+                {
+                    "detail":
+                        "Changement de statut impossible."
+                },
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -391,9 +505,19 @@ class ReservationCancelView(
 
     serializer_class = ReservationSerializer
 
-    permission_classes = [IsManager]
+    permission_classes = [IsOwnerOrManager]
 
-    queryset = Reservation.objects.all()
+    def get_queryset(self):
+
+        reservations = Reservation.objects.all()
+
+        if getattr(self.request.user, "role", None) == "client":
+
+            reservations = reservations.filter(
+                user=self.request.user
+            )
+
+        return reservations
 
     @transaction.atomic
     def post(self, request, pk):
@@ -418,7 +542,7 @@ class ReservationCancelView(
         reservation.save()
 
         return Response(
-            ReservationSerializer(reservation).data
+            self.get_serializer(reservation).data
         )
 
 
