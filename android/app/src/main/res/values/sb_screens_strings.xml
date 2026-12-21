@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="screens_smart_booking">Smart-Booking</string>
+    <string name="screens_tableau_de_bord">Tableau de bord</string>
+    <string name="screens_h_tel">Hôtel</string>
+    <string name="screens_actualiser">Actualiser</string>
+    <string name="screens_r_servations">Réservations</string>
+    <string name="screens_label">—</string>
+    <string name="screens_taux_d_annulation">Taux d’annulation</string>
+    <string name="screens_en_attente">En attente</string>
+    <string name="screens_r_servations_actives_risque_lev">
+        Réservations actives à risque élevé
+    </string>
+    <string name="screens_nouvelle_pr_diction">Nouvelle prédiction</string>
+    <string name="screens_statistiques">Statistiques</string>
+    <string name="screens_filtrer_par_risque">Filtrer par risque</string>
+    <string name="screens_appliquer_le_filtre">Appliquer le filtre</string>
+    <string name="screens_aucun_l_ment_afficher">Aucun élément à afficher</string>
+    <string name="screens_retour">Retour</string>
+    <string name="screens_d_tail_de_la_r_servation">Détail de la réservation</string>
+    <string name="screens_informations">Informations</string>
+    <string name="screens_risque_d_annulation">Risque d’annulation</string>
+    <string name="screens_aucune_pr_diction">Aucune prédiction</string>
+    <string name="screens_calculer_une_pr_diction">Calculer une prédiction</string>
+    <string name="screens_confirmer_la_r_servation">Confirmer la réservation</string>
+    <string name="screens_marquer_termin_e">Marquer terminée</string>
+    <string name="screens_annuler_la_r_servation">Annuler la réservation</string>
+    <string name="screens_appeler_le_client">Appeler le client</string>
+    <string name="screens_planifier_un_rappel">Planifier un rappel</string>
+    <string name="screens_ann_e">Année</string>
+    <string name="screens_afficher_les_statistiques">Afficher les statistiques</string>
+    <string name="screens_r_servation_active">Réservation active</string>
+    <string name="screens_pr_parer_les_variables">Préparer les variables</string>
+    <string name="screens_mod_le_de_machine_learning">Modèle de Machine Learning</string>
+    <string name="screens_pr_paration">Préparation…</string>
+    <string name="screens_variables_compl_ter">Variables à compléter</string>
+    <string name="screens_pr_dire">Prédire</string>
+    <string name="screens_r_sultat_de_la_pr_diction">Résultat de la prédiction</string>
+    <string name="screens_probabilit_d_annulation">Probabilité d’annulation</string>
+    <string name="screens_recommandation">Recommandation</string>
+    <string name="screens_la_pr_diction_est_d_j_enregistr_e_par_le_serveur">
+        La prédiction est déjà enregistrée par le serveur.
+    </string>
+    <string name="screens_voir_la_r_servation">Voir la réservation</string>
+    <string name="screens_nos_h_tels">Nos hôtels</string>
+    <string name="screens_mes_r_servations">Mes réservations</string>
+    <string name="screens_d_connexion">Déconnexion</string>
+    <string name="screens_r_server_une_chambre">Réserver une chambre</string>
+    <string name="screens_dates_du_s_jour">Dates du séjour</string>
+    <string name="screens_date_d_arriv_e">Date d’arrivée</string>
+    <string name="screens_date_de_d_part">Date de départ</string>
+    <string name="screens_adultes">Adultes</string>
+    <string name="screens_enfants">Enfants</string>
+    <string name="screens_b_b_s">Bébés</string>
+    <string name="screens_v_rifier_les_disponibilit_s">Vérifier les disponibilités</string>
+    <string name="screens_chambre_disponible">Chambre disponible</string>
+    <string name="screens_d_tails_du_s_jour">Détails du séjour</string>
+    <string name="screens_type_de_d_p_t">Type de dépôt</string>
+    <string name="screens_parking_demand">Parking demandé</string>
+    <string name="screens_demandes_particuli_res">Demandes particulières</string>
+    <string name="screens_r_server">Réserver</string>
+    <string name="screens_propos">À propos</string>
+    <string name="screens_voir_le_d_tail">Voir le détail</string>
+    <string name="screens_marquer_confirm_e">Marquer confirmée</string>
+    <string name="screens_annuler">Annuler</string>
+</resources>
