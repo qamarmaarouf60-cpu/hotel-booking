@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="auth_logo_smart_booking">Logo Smart-Booking</string>
+    <string name="auth_smart_booking">Smart-Booking</string>
+    <string name="auth_gestion_intelligente_des_r_servations_h_teli_res">
+        Gestion intelligente des réservations hôtelières
+    </string>
+    <string name="auth_connexion">Connexion</string>
+    <string name="auth_identifiant">Identifiant</string>
+    <string name="auth_mot_de_passe">Mot de passe</string>
+    <string name="auth_se_souvenir_de_moi">Se souvenir de moi</string>
+    <string name="auth_se_connecter">Se connecter</string>
+    <string name="auth_cr_er_un_compte">Créer un compte</string>
+    <string name="auth_inscription">Inscription</string>
+    <string name="auth_e_mail">E-mail</string>
+    <string name="auth_pr_nom">Prénom</string>
+    <string name="auth_nom">Nom</string>
+    <string name="auth_t_l_phone">Téléphone</string>
+    <string name="auth_confirmer_le_mot_de_passe">Confirmer le mot de passe</string>
+    <string name="auth_cr_er_mon_compte">Créer mon compte</string>
+    <string name="auth_retour_la_connexion">Retour à la connexion</string>
+</resources>
