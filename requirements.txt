@@ -25,3 +25,6 @@ ipykernel==7.4.0
 
 # Automated Testing
 pytest==9.2.0
+
+# xgboost 
+xgboost==3.4.1
