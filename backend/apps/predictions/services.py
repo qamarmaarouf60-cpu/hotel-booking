@@ -1,3 +1,4 @@
+
 import sys
 from pathlib import Path
 
@@ -20,9 +21,17 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 
-# Modeles disponibles pour le moment
+# Modeles pris en charge par l'application
 
-MODELES_ACTIFS = ["logistic_regression"]
+MODELES_ACTIFS = [
+    "logistic_regression",
+    "decision_tree",
+    "random_forest",
+    "knn",
+    "svm",
+    "gradient_boosting",
+    "xgboost"
+]
 
 
 def obtenir_modeles_disponibles():
@@ -67,10 +76,30 @@ def executer_prediction(
 
     from hotel_ml.predict import predire_reservation
 
+    # Verifier si le modele est pris en charge
+
     if model_name not in MODELES_ACTIFS:
 
         raise ValueError(
+            "Ce modele n'est pas pris en charge."
+        )
+
+    # Verifier si le fichier du modele existe
+
+    chemin_modele = MODELS_DIR / f"{model_name}.joblib"
+
+    if not chemin_modele.exists():
+
+        raise ValueError(
             "Ce modele n'est pas encore disponible."
+        )
+
+    # Verifier si le preprocessor existe
+
+    if not (MODELS_DIR / "preprocessor.joblib").exists():
+
+        raise ValueError(
+            "Le preprocessor n'est pas disponible."
         )
 
     # Executer la prediction Machine Learning
