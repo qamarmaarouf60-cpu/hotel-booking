@@ -63,4 +63,5 @@
     <string name="screens_voir_le_d_tail">Voir le détail</string>
     <string name="screens_marquer_confirm_e">Marquer confirmée</string>
     <string name="screens_annuler">Annuler</string>
+    <string name="screens_supprimer">Supprimer</string>
 </resources>
