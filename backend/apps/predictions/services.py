@@ -70,7 +70,7 @@ def obtenir_variables_attendues():
 
 def executer_prediction(
     input_data,
-    model_name="logistic_regression",
+    model_name="gradient_boosting",
     reservation=None
 ):
 

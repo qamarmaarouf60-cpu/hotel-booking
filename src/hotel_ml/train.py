@@ -2,6 +2,10 @@ import argparse
 import pandas as pd
 import joblib
 
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.utils.class_weight import compute_sample_weight
+from xgboost import XGBClassifier
+
 from .config import (
     X_TRAIN_PATH,
     X_TEST_PATH,
@@ -18,6 +22,10 @@ from .algorithms import (
 from .evaluation import evaluer_modele
 
 
+# ==========================================
+# CREATION DU MODELE
+# ==========================================
+
 def creer_modele(
     nom_modele="logistic_regression",
     **parametres
@@ -28,6 +36,10 @@ def creer_modele(
         **parametres
     )
 
+
+# ==========================================
+# CHARGEMENT DES DONNEES
+# ==========================================
 
 def charger_donnees():
 
@@ -67,6 +79,56 @@ def charger_donnees():
     return X_train, X_test, y_train, y_test
 
 
+# ==========================================
+# PREPARATION DE L'ENTRAINEMENT
+# ==========================================
+
+def preparer_entrainement(model, y_train):
+
+    parametres_fit = {}
+
+    # Equilibrage des classes pour Gradient Boosting
+
+    if isinstance(model, GradientBoostingClassifier):
+
+        parametres_fit["sample_weight"] = (
+            compute_sample_weight(
+                class_weight="balanced",
+                y=y_train
+            )
+        )
+
+    # Equilibrage des classes pour XGBoost
+
+    elif isinstance(model, XGBClassifier):
+
+        if model.get_params().get("scale_pos_weight") is None:
+
+            non_annulees = (y_train == 0).sum()
+
+            annulees = (y_train == 1).sum()
+
+            if annulees == 0 or non_annulees == 0:
+
+                raise ValueError(
+                    "Les deux classes doivent etre presentes."
+                )
+
+            poids = float(
+                non_annulees / annulees
+            )
+
+            model.set_params(
+                scale_pos_weight=poids
+            )
+
+    return parametres_fit
+
+
+# ==========================================
+# ENTRAINEMENT DU MODELE
+# ==========================================
+
 def entrainer_modele(
     model,
     X_train,
@@ -75,15 +137,25 @@ def entrainer_modele(
 
     print("\nEntrainement du modele...")
 
+    parametres_fit = preparer_entrainement(
+        model,
+        y_train
+    )
+
     model.fit(
         X_train,
-        y_train
+        y_train,
+        **parametres_fit
     )
 
     print("Entrainement termine.")
 
     return model
 
+
+# ==========================================
+# SAUVEGARDE DU MODELE
+# ==========================================
 
 def sauvegarder_modele(
     model,
@@ -131,6 +203,10 @@ def sauvegarder_modele(
 
     print("Metriques sauvegardees :", metrics_path)
 
+
+# ==========================================
+# ENTRAINEMENT ET EVALUATION
+# ==========================================
 
 def executer_entrainement(
     model,
@@ -197,6 +273,10 @@ def executer_entrainement(
         metriques_test
     )
 
+
+# ==========================================
+# EXECUTION PRINCIPALE
+# ==========================================
 
 def main():
 

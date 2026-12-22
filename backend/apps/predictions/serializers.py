@@ -10,10 +10,8 @@ from .models import Prediction
 class PredictionInputSerializer(serializers.Serializer):
 
     model_name = serializers.ChoiceField(
-
-        choices=Prediction.MODEL_CHOICES,
-
-        default="logistic_regression"
+    choices=Prediction.MODEL_CHOICES,
+    default="gradient_boosting"
     )
 
     reservation = serializers.PrimaryKeyRelatedField(

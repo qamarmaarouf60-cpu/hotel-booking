@@ -24,6 +24,8 @@ from .algorithms import (
     obtenir_modeles
 )
 
+from .train import preparer_entrainement
+
 
 RANDOM_STATE = 42
 
@@ -36,33 +38,40 @@ GRILLES = {
 
     "logistic_regression": {
 
-        "C": [0.1, 1.0, 10.0],
+        "C": [0.01, 0.1, 1, 10],
 
         "class_weight": [
             None,
             "balanced"
         ]
-
     },
 
     "decision_tree": {
 
+        "criterion": [
+            "gini",
+            "entropy"
+        ],
+
         "max_depth": [
-            5,
+            6,
+            8,
             10,
+            15,
             20
         ],
 
         "min_samples_split": [
             2,
-            10
+            50
         ],
 
         "min_samples_leaf": [
             1,
-            5
+            10,
+            25,
+            50
         ]
-
     },
 
     "random_forest": {
@@ -73,45 +82,55 @@ GRILLES = {
         ],
 
         "max_depth": [
-            10,
+            15,
+            25,
             None
         ],
 
         "min_samples_leaf": [
             1,
-            5
-        ]
+            5,
+            10
+        ],
 
+        "max_features": [
+            "sqrt"
+        ]
     },
 
     "knn": {
 
-        "n_neighbors": [
+        "knn__n_neighbors": [
             5,
             11,
-            21
+            21,
+            31
         ],
 
-        "weights": [
+        "knn__weights": [
             "uniform",
             "distance"
-        ]
+        ],
 
+        "knn__p": [
+            1,
+            2
+        ]
     },
 
     "svm": {
 
         "C": [
             0.1,
-            1.0,
-            10.0
+            1,
+            10
         ],
 
         "gamma": [
             "scale",
-            "auto"
+            0.01,
+            0.1
         ]
-
     },
 
     "gradient_boosting": {
@@ -130,14 +149,13 @@ GRILLES = {
             3,
             5
         ]
-
     },
 
     "xgboost": {
 
         "n_estimators": [
-            100,
-            200
+            200,
+            400
         ],
 
         "learning_rate": [
@@ -146,10 +164,18 @@ GRILLES = {
         ],
 
         "max_depth": [
-            3,
-            6
-        ]
+            4,
+            6,
+            8
+        ],
 
+        "subsample": [
+            0.8
+        ],
+
+        "colsample_bytree": [
+            0.8
+        ]
     }
 
 }
@@ -228,7 +254,6 @@ def preparer_echantillon(
         stratify=y_train,
 
         random_state=RANDOM_STATE
-
     )
 
     print(
@@ -287,10 +312,25 @@ def optimiser_modele(
     # Preparation des donnees
 
     X_tuning, y_tuning = preparer_echantillon(
+
         X_train,
+
         y_train,
+
         max_samples=max_samples
     )
+
+    # Verification des classes pour la validation croisee
+
+    if (
+        y_tuning.nunique() != 2
+        or y_tuning.value_counts().min() < cv
+    ):
+
+        raise ValueError(
+            "Nombre insuffisant d'observations "
+            "dans les classes pour la validation croisee."
+        )
 
     # Creation du modele
 
@@ -298,8 +338,8 @@ def optimiser_modele(
         nom_modele
     )
 
-    # Le calcul des probabilites n'est pas
-    # necessaire pendant le tuning du SVM
+    # Desactivation du calcul des probabilites
+    # pendant la recherche des hyperparametres du SVM
 
     if nom_modele == "svm":
 
@@ -307,16 +347,30 @@ def optimiser_modele(
             probability=False
         )
 
+    # Equilibrage des classes si necessaire
+
+    parametres_fit = preparer_entrainement(
+        model,
+        y_tuning
+    )
+
     # Validation croisee stratifiee
 
     validation = StratifiedKFold(
+
         n_splits=cv,
+
         shuffle=True,
+
         random_state=RANDOM_STATE
     )
 
+    # Metrique d'optimisation
+
     scorer = make_scorer(
+
         f1_score,
+
         zero_division=0
     )
 
@@ -341,15 +395,20 @@ def optimiser_modele(
         error_score="raise",
 
         return_train_score=False
-
     )
+
+    # Execution de la recherche
 
     recherche.fit(
+
         X_tuning,
-        y_tuning
+
+        y_tuning,
+
+        **parametres_fit
     )
 
-    # Meilleurs resultats
+    # Meilleurs hyperparametres
 
     meilleurs_parametres = (
         recherche.best_params_
@@ -366,18 +425,28 @@ def optimiser_modele(
     )
 
     resultats = resultats[[
+
         "params",
+
         "mean_test_score",
+
         "std_test_score",
+
         "rank_test_score",
+
         "mean_fit_time"
+
     ]].sort_values(
         "rank_test_score"
     ).reset_index(drop=True)
 
+    # Duree de l'optimisation
+
     duree = (
         time.perf_counter() - debut
     )
+
+    # Affichage des resultats
 
     print("\nMeilleurs hyperparametres :")
 
@@ -388,24 +457,37 @@ def optimiser_modele(
         )
 
     print(
+
         "\nMeilleur F1-score CV :",
+
         round(meilleur_score * 100, 2),
+
         "%"
     )
 
     print(
+
         "Temps d'optimisation :",
+
         round(duree, 2),
+
         "secondes"
     )
 
     return {
+
         "modele": nom_modele,
+
         "meilleurs_parametres": meilleurs_parametres,
+
         "meilleur_f1": meilleur_score,
+
         "temps_execution": duree,
+
         "nombre_echantillons": len(X_tuning),
+
         "nombre_plis": cv,
+
         "resultats": resultats
     }
 
@@ -421,21 +503,35 @@ def main():
     )
 
     parser.add_argument(
+
         "--modele",
+
         choices=obtenir_modeles(),
-        default="logistic_regression"
+
+        default="logistic_regression",
+
+        help="Nom du modele a optimiser"
     )
 
     parser.add_argument(
+
         "--cv",
+
         type=int,
-        default=3
+
+        default=3,
+
+        help="Nombre de plis de validation croisee"
     )
 
     parser.add_argument(
+
         "--max-samples",
+
         type=int,
+
         default=15000,
+
         help="Nombre de reservations pour le tuning. "
              "0 signifie toutes les donnees."
     )
@@ -447,17 +543,24 @@ def main():
     )
 
     resultat = optimiser_modele(
+
         nom_modele=args.modele,
+
         X_train=X_train,
+
         y_train=y_train,
+
         cv=args.cv,
+
         max_samples=args.max_samples
     )
 
     print("\n=== TABLEAU DES RESULTATS ===")
 
     print(
+
         resultat["resultats"].to_string(
+
             index=False
         )
     )

@@ -164,8 +164,7 @@ def predire_reservation(
 
     reservation,
 
-    nom_modele="logistic_regression"
-
+    nom_modele="gradient_boosting"
 ):
 
     # Chargement du modele et du preprocessor
@@ -294,7 +293,7 @@ def main():
 
         choices=obtenir_modeles(),
 
-        default="logistic_regression",
+        default="gradient_boosting",
 
         help="Nom du modele a utiliser"
 
