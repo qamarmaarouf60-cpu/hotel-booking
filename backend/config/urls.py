@@ -69,3 +69,12 @@ urlpatterns = [
         name="swagger-ui"
     ),
 ]
+
+urlpatterns += [
+
+    path(
+        "api/presentation/",
+        include("apps.presentation.urls")
+    ),
+
+]
