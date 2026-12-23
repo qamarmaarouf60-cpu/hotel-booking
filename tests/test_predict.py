@@ -4,7 +4,7 @@ import pytest
 
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import GradientBoostingClassifier
 
 from src.hotel_ml import predict
 from src.hotel_ml.predict import (
@@ -187,16 +187,26 @@ def test_prediction_complete(
 
     y = np.array([0, 0, 1, 1])
 
-    model = LogisticRegression(
+    # Creation d'un modele temporaire pour le test
+
+    model = GradientBoostingClassifier(
         random_state=42
     )
 
     model.fit(X, y)
 
+    # Verification du modele selectionne
+
+    def charger_modele_test(nom_modele):
+
+        assert nom_modele == "gradient_boosting"
+
+        return model
+
     monkeypatch.setattr(
         predict,
         "charger_modele",
-        lambda *args, **kwargs: model
+        charger_modele_test
     )
 
     monkeypatch.setattr(
@@ -205,11 +215,13 @@ def test_prediction_complete(
         lambda *args, **kwargs: preprocessor
     )
 
+    # Prediction avec le modele par defaut
+
     resultat = predire_reservation(reservation)
 
     assert isinstance(resultat, dict)
 
-    assert resultat["modele"] == "logistic_regression"
+    assert resultat["modele"] == "gradient_boosting"
 
     assert resultat["prediction"] in [0, 1]
 
