@@ -1,139 +1,115 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet : Smart-Booking (Groupe 9) · Écran 3 : prédiction (Gradient Boosting) · Responsable : MAAROUF Qamar -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/screenRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/sb_background">
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/sb_primary"
-        android:textColor="@color/sb_white"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:padding="17dp"
-        android:text="@string/screens_nouvelle_pr_diction"/>
-    <ProgressBar
-        android:id="@+id/screenProgress"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_gravity="center"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="6dp"
-        android:visibility="gone"
-        android:indeterminateTint="@color/sb_gold"/>
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="15sp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/screens_r_servation_active"
-                    android:textStyle="bold"/>
-                <Spinner
-                    android:id="@+id/predReservation"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:layout_marginBottom="12dp"/>
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/predPrepare"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:layout_marginBottom="7dp"
-                    android:background="@drawable/bg_card"
-                    app:backgroundTint="@null"
-                    android:textColor="@color/sb_primary"
-                    android:textAllCaps="false"
-                    android:text="@string/screens_pr_parer_les_variables"/>
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="15sp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/screens_mod_le_de_machine_learning"
-                    android:textStyle="bold"/>
-                <Spinner
-                    android:id="@+id/predModel"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:layout_marginBottom="12dp"/>
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_secondary"
-                    android:textSize="15sp"
-                    android:layout_marginBottom="8dp"
-                    android:id="@+id/predAutomatic"
-                    android:text="@string/screens_pr_paration"/>
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="20sp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/screens_variables_compl_ter"
-                    android:textStyle="bold"/>
-                <LinearLayout
-                    android:id="@+id/predFields"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"/>
-            </LinearLayout>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/predRun"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="50dp"
-                android:layout_marginBottom="7dp"
-                android:background="@drawable/bg_button_gold"
-                app:backgroundTint="@null"
-                android:textColor="@color/sb_white"
-                android:textAllCaps="false"
-                android:textStyle="bold"
-                android:text="@string/screens_pr_dire"/>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/predBack"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginBottom="7dp"
-                android:background="@drawable/bg_card"
-                app:backgroundTint="@null"
-                android:textColor="@color/sb_primary"
-                android:textAllCaps="false"
-                android:text="@string/screens_retour"/>
-        </LinearLayout>
-    </ScrollView>
+    android:background="@color/ivoire">
+
+<com.google.android.material.appbar.MaterialToolbar
+    android:id="@+id/toolbar"
+    style="@style/BarreOutils" />
+
+<ScrollView
+    android:id="@+id/defilement"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:fillViewport="true">
+<LinearLayout
+    android:id="@+id/contenu"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/marge_ecran"
+    android:paddingTop="@dimen/e16"
+    android:paddingEnd="@dimen/marge_ecran"
+    android:paddingBottom="@dimen/e32">
+<TextView style="@style/Texte.Titre" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/prediction_titre" android:textSize="22sp" />
+<TextView style="@style/Texte.Secondaire" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/prediction_sous_titre" />
+
+<com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/section_reservation"
+    app:drawableStartCompat="@drawable/ic_list_alt" />
+<TextView style="@style/LibelleChamp" android:text="@string/champ_reservation" />
+<Spinner android:id="@+id/spReservation" style="@style/ListeDeroulante" />
+<TextView style="@style/Texte.Secondaire" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/prediction_auto" />
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+
+<com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/section_client"
+    app:drawableStartCompat="@drawable/ic_person" />
+<TextView style="@style/LibelleChamp" android:text="@string/champ_pays" />
+<Spinner android:id="@+id/spPays" style="@style/ListeDeroulante" />
+<TextView style="@style/LibelleChamp" android:text="@string/champ_type_client" />
+<RadioGroup android:id="@+id/rgClient" android:layout_width="match_parent" android:layout_height="wrap_content" android:checkedButton="@+id/rbIndividuel" android:orientation="vertical"><RadioButton android:id="@+id/rbIndividuel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_option" android:minHeight="56dp" android:paddingStart="8dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="10dp" android:tag="Transient" android:text="Individuel" android:textSize="14sp" /><RadioButton android:id="@+id/rbLie" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_option" android:minHeight="56dp" android:paddingStart="8dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="10dp" android:tag="Transient-Party" android:text="Individuel lié à un groupe" android:textSize="14sp" /><RadioButton android:id="@+id/rbContrat" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_option" android:minHeight="56dp" android:paddingStart="8dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="10dp" android:tag="Contract" android:text="Contrat" android:textSize="14sp" /><RadioButton android:id="@+id/rbGroupe" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_option" android:minHeight="56dp" android:paddingStart="8dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="10dp" android:tag="Group" android:text="Groupe" android:textSize="14sp" /></RadioGroup>
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+
+<com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/section_marche"
+    app:drawableStartCompat="@drawable/ic_storefront" />
+<TextView style="@style/LibelleChamp" android:text="@string/champ_segment" />
+<Spinner android:id="@+id/spSegment" style="@style/ListeDeroulante" />
+<TextView style="@style/LibelleChamp" android:text="@string/champ_agence" />
+<Spinner android:id="@+id/spAgence" style="@style/ListeDeroulante" />
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+
+<com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/section_sejour"
+    app:drawableStartCompat="@drawable/ic_bedtime" />
+<TextView style="@style/LibelleChamp" android:text="@string/champ_repas" />
+<RadioGroup android:id="@+id/rgRepas" android:layout_width="match_parent" android:layout_height="wrap_content" android:checkedButton="@+id/rbBB" android:orientation="vertical"><RadioButton android:id="@+id/rbBB" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_option" android:minHeight="56dp" android:paddingStart="8dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="10dp" android:tag="BB" android:text="Petit-déjeuner" android:textSize="14sp" /><RadioButton android:id="@+id/rbHB" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_option" android:minHeight="56dp" android:paddingStart="8dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="10dp" android:tag="HB" android:text="Demi-pension" android:textSize="14sp" /><RadioButton android:id="@+id/rbFB" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_option" android:minHeight="56dp" android:paddingStart="8dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="10dp" android:tag="FB" android:text="Pension complète" android:textSize="14sp" /><RadioButton android:id="@+id/rbSC" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_option" android:minHeight="56dp" android:paddingStart="8dp" android:paddingTop="10dp" android:paddingEnd="12dp" android:paddingBottom="10dp" android:tag="SC" android:text="Sans repas" android:textSize="14sp" /></RadioGroup>
+<TextView style="@style/LibelleChamp" android:text="@string/champ_chambre" />
+<Spinner android:id="@+id/spChambre" style="@style/ListeDeroulante" />
+<TextView style="@style/LibelleChamp" android:text="@string/champ_demandes" />
+<Spinner android:id="@+id/spDemandes" style="@style/ListeDeroulante" />
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<TextView style="@style/Texte.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:drawablePadding="8dp" android:text="@string/prediction_modele" app:drawableStartCompat="@drawable/ic_info" app:drawableTint="@color/texte_discret" />
+<FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+<com.google.android.material.button.MaterialButton android:layout_height="@dimen/hauteur_bouton" android:id="@+id/btnPredire" android:layout_width="match_parent" android:text="@string/prediction_bouton" app:icon="@drawable/ic_insights" app:iconGravity="textStart" />
+<ProgressBar android:id="@+id/chargement" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:elevation="8dp" android:indeterminateTint="@color/blanc" android:visibility="gone" />
+</FrameLayout>
+</LinearLayout>
+</ScrollView>
 </LinearLayout>

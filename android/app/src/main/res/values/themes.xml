@@ -1,37 +1,306 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet      : Smart-Booking (Groupe 9)
+    Fichier     : values/themes.xml
+    Responsable : MAAROUF Qamar
+    Rôle        : thème Material 3 + système de design (textes, boutons, champs, cartes)
+-->
 <resources>
 
-    <style name="Base.Theme.SmartBooking"
-        parent="Theme.Material3.Light.NoActionBar">
-
-        <!-- Couleurs principales -->
-        <item name="colorPrimary">@color/sb_primary</item>
-        <item name="colorOnPrimary">@color/sb_white</item>
-
-        <item name="colorSecondary">@color/sb_gold</item>
-        <item name="colorOnSecondary">@color/sb_white</item>
-
-        <!-- Arrière-plans -->
-        <item name="android:windowBackground">@color/sb_background</item>
-        <item name="android:colorBackground">@color/sb_background</item>
-        <item name="colorSurface">@color/sb_surface</item>
-        <item name="colorOnSurface">@color/sb_text_primary</item>
-        <item name="colorOnSurfaceVariant">@color/sb_text_secondary</item>
-        <item name="colorOutline">@color/sb_border</item>
-
-        <!-- Erreurs -->
-        <item name="colorError">@color/sb_risk_high</item>
-
-        <!-- Police générale -->
-        <item name="android:fontFamily">sans-serif</item>
-
-        <!-- Barres système -->
-        <item name="android:windowLightStatusBar">true</item>
+    <style name="Theme.SmartBooking" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/navy</item>
+        <item name="colorOnPrimary">@color/blanc</item>
+        <item name="colorPrimaryContainer">@color/or_teinte</item>
+        <item name="colorOnPrimaryContainer">@color/navy</item>
+        <item name="colorSecondary">@color/or</item>
+        <item name="colorOnSecondary">@color/blanc</item>
+        <item name="colorSecondaryContainer">@color/or_teinte</item>
+        <item name="colorTertiary">@color/or</item>
+        <item name="colorSurface">@color/blanc</item>
+        <item name="colorOnSurface">@color/texte</item>
+        <item name="colorOnSurfaceVariant">@color/texte_secondaire</item>
+        <item name="colorSurfaceContainerHigh">@color/blanc</item>
+        <item name="colorSurfaceContainerHighest">@color/blanc</item>
+        <item name="colorSurfaceContainer">@color/blanc</item>
+        <item name="colorOutline">@color/bordure</item>
+        <item name="colorError">@color/danger</item>
+        <item name="android:colorBackground">@color/ivoire</item>
+        <item name="android:windowBackground">@color/ivoire</item>
+        <item name="android:statusBarColor">@color/navy_fonce</item>
+        <item name="android:navigationBarColor">@color/ivoire</item>
         <item name="android:windowLightNavigationBar">true</item>
-
+        <item name="materialButtonStyle">@style/Bouton.Principal</item>
+        <item name="textInputStyle">@style/Champ</item>
+        <item name="materialCardViewStyle">@style/Carte</item>
+        <item name="checkboxStyle">@style/CaseOr</item>
+        <item name="radioButtonStyle">@style/RadioOr</item>
+        <item name="materialAlertDialogTheme">@style/Dialogue</item>
+        <item name="android:datePickerDialogTheme">@style/DialogueDate</item>
+        <item name="android:timePickerDialogTheme">@style/DialogueDate</item>
     </style>
 
-    <style name="Theme.SmartBooking"
-        parent="Base.Theme.SmartBooking" />
+    <style name="Theme.SmartBooking.Login" parent="Theme.SmartBooking">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 
+    <!-- Dialogues -->
+    <style name="Dialogue" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/navy</item>
+        <item name="colorSurface">@color/blanc</item>
+        <item name="colorSurfaceContainerHigh">@color/blanc</item>
+        <item name="shapeAppearanceOverlay">@style/Forme.GrandeCarte</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/Dialogue.Titre</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Dialogue.Bouton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Dialogue.Bouton.Neutre</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Dialogue.Bouton.Neutre</item>
+    </style>
+    <style name="Dialogue.Titre" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textColor">@color/navy</item>
+    </style>
+    <style name="Dialogue.Bouton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/or</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+    </style>
+    <style name="Dialogue.Bouton.Neutre">
+        <item name="android:textColor">@color/texte_secondaire</item>
+    </style>
+    <style name="DialogueDate" parent="ThemeOverlay.Material3.Dialog">
+        <item name="colorAccent">@color/or</item>
+        <item name="colorPrimary">@color/navy</item>
+        <item name="android:colorAccent">@color/or</item>
+    </style>
+
+    <!-- Formes -->
+    <style name="Forme.Carte" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/coin_carte</item>
+    </style>
+    <style name="Forme.GrandeCarte" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/coin_grande_carte</item>
+    </style>
+    <style name="Forme.Bouton" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/coin_bouton</item>
+    </style>
+    <style name="Forme.EnteteBas" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">0dp</item>
+        <item name="cornerSizeTopRight">0dp</item>
+        <item name="cornerSizeBottomLeft">28dp</item>
+        <item name="cornerSizeBottomRight">28dp</item>
+    </style>
+    <style name="Forme.Pilule" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Toolbar bleu nuit -->
+    <style name="BarreOutils">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">?attr/actionBarSize</item>
+        <item name="android:background">@color/navy</item>
+        <item name="titleTextColor">@color/blanc</item>
+        <item name="subtitleTextColor">@color/or_clair</item>
+        <item name="titleTextAppearance">@style/Texte.BarreTitre</item>
+        <item name="subtitleTextAppearance">@style/Texte.BarreSousTitre</item>
+        <item name="android:theme">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
+        <item name="popupTheme">@style/ThemeOverlay.Material3.Light</item>
+        <item name="navigationIconTint">@color/blanc</item>
+    </style>
+
+    <!-- Typographie : Poppins pour les titres, Roboto (police du système) pour le texte -->
+    <style name="Texte.BarreTitre" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+    <style name="Texte.BarreSousTitre" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Texte.Titre" parent="">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">@dimen/t_titre</item>
+        <item name="android:textColor">@color/navy</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+    </style>
+    <style name="Texte.Section" parent="">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">@dimen/t_section</item>
+        <item name="android:textColor">@color/navy</item>
+    </style>
+    <style name="Texte.CarteTitre" parent="">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">@dimen/t_carte</item>
+        <item name="android:textColor">@color/navy</item>
+    </style>
+    <style name="Texte.Corps" parent="">
+        <item name="android:textSize">@dimen/t_corps</item>
+        <item name="android:textColor">@color/texte</item>
+        <item name="android:lineSpacingExtra">3sp</item>
+    </style>
+    <style name="Texte.Secondaire" parent="">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/texte_secondaire</item>
+        <item name="android:lineSpacingExtra">2sp</item>
+    </style>
+    <style name="Texte.Label" parent="">
+        <item name="android:textSize">@dimen/t_label</item>
+        <item name="android:textColor">@color/texte_secondaire</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+    <style name="Texte.Stat" parent="">
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">@dimen/t_stat</item>
+        <item name="android:textColor">@color/navy</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Texte.Valeur" parent="">
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/texte</item>
+    </style>
+
+    <!-- Boutons -->
+    <style name="Bouton.Principal" parent="Widget.Material3.Button">
+        <item name="android:layout_height">@dimen/hauteur_bouton</item>
+        <item name="backgroundTint">@color/fond_bouton_or</item>
+        <item name="android:textColor">@color/blanc</item>
+        <item name="android:textSize">@dimen/t_bouton</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="shapeAppearance">@style/Forme.Bouton</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="iconTint">@color/blanc</item>
+        <item name="rippleColor">@color/or_clair</item>
+    </style>
+    <style name="Bouton.Secondaire" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_height">@dimen/hauteur_bouton</item>
+        <item name="strokeColor">@color/navy</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/navy</item>
+        <item name="android:textSize">@dimen/t_bouton</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="shapeAppearance">@style/Forme.Bouton</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="iconTint">@color/navy</item>
+        <item name="backgroundTint">@color/blanc</item>
+    </style>
+    <style name="Bouton.Texte" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/navy</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="iconTint">@color/navy</item>
+    </style>
+    <style name="Bouton.Danger" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_height">@dimen/hauteur_bouton</item>
+        <item name="strokeColor">@color/danger</item>
+        <item name="android:textColor">@color/danger</item>
+        <item name="android:textSize">@dimen/t_bouton</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="shapeAppearance">@style/Forme.Bouton</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="iconTint">@color/danger</item>
+        <item name="backgroundTint">@color/blanc</item>
+    </style>
+    <style name="Bouton.Succes" parent="Bouton.Principal">
+        <item name="backgroundTint">@color/succes</item>
+    </style>
+
+    <!-- Champs de saisie -->
+    <style name="Champ" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/coin_champ</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/coin_champ</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/coin_champ</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/coin_champ</item>
+        <item name="boxStrokeColor">@color/contour_champ</item>
+        <item name="boxBackgroundColor">@color/blanc</item>
+        <item name="hintTextColor">@color/or</item>
+        <item name="startIconTint">@color/texte_secondaire</item>
+        <item name="endIconTint">@color/texte_secondaire</item>
+        <item name="errorIconDrawable">@null</item>
+    </style>
+    <style name="Champ.Liste" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">@dimen/coin_champ</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/coin_champ</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/coin_champ</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/coin_champ</item>
+        <item name="boxStrokeColor">@color/contour_champ</item>
+        <item name="boxBackgroundColor">@color/blanc</item>
+        <item name="hintTextColor">@color/or</item>
+        <item name="startIconTint">@color/texte_secondaire</item>
+    </style>
+
+    <!-- Cartes -->
+    <style name="Carte" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/blanc</item>
+        <item name="cardElevation">0dp</item>
+        <item name="shapeAppearance">@style/Forme.Carte</item>
+        <item name="contentPadding">@dimen/padding_carte</item>
+        <item name="strokeColor">@color/bordure</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+    <style name="Carte.Grande">
+        <item name="shapeAppearance">@style/Forme.GrandeCarte</item>
+        <item name="contentPadding">20dp</item>
+    </style>
+    <style name="Carte.Cliquable">
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <!-- Sélecteurs -->
+    <style name="CaseOr" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="buttonTint">@color/radio_or</item>
+        <item name="android:textColor">@color/texte</item>
+    </style>
+    <style name="RadioOr" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="buttonTint">@color/radio_or</item>
+        <item name="android:textColor">@color/texte</item>
+    </style>
+
+    <!-- Spinner (liste déroulante) et son libellé -->
+    <style name="ListeDeroulante">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/bg_spinner</item>
+        <item name="android:popupBackground">@drawable/bg_carte</item>
+        <item name="android:spinnerMode">dropdown</item>
+    </style>
+    <style name="LibelleChamp">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/texte_secondaire</item>
+    </style>
+    <!-- Titre de carte avec icône -->
+    <style name="TitreCarte" parent="Texte.CarteTitre">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="drawableTint">@color/or</item>
+    </style>
+
+    <!-- Petit badge en forme de pilule (risque, statut) -->
+    <style name="Badge">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:background">@drawable/badge_risque</item>
+    </style>
 </resources>

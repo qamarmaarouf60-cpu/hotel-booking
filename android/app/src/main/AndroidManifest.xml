@@ -1,108 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-
+<!--
+    Projet      : Smart-Booking (Groupe 9)
+    Fichier     : AndroidManifest.xml
+    Responsable : CHEIKH Mahmoud
+-->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Permissions -->
-
+    <!-- Internet : appels au serveur Django -->
     <uses-permission android:name="android.permission.INTERNET" />
-
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
-    <uses-permission android:name="android.permission.INTERNET" />
-
-<uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
-
-<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:allowBackup="false"
+        android:usesCleartextTraffic="true"
+        android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SmartBooking">
 
-        <!-- ============================== -->
-        <!-- AUTHENTIFICATION : IKRAM       -->
-        <!-- ============================== -->
-
+        <!-- Premier écran : la connexion (MAIN + LAUNCHER = icône de l'application) -->
         <activity
-            android:name=".activities.auth.LoginActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
-
+            android:name=".LoginActivity"
+            android:exported="true">
             <intent-filter>
-
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
-
             </intent-filter>
-
         </activity>
 
-        <activity
-            android:name=".activities.auth.RegisterActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+        <!-- Espace client -->
+        <activity android:name=".ClientActivity" android:exported="false" />
+        <activity android:name=".ReserverActivity" android:exported="false" />
 
-
-        <!-- ============================== -->
-        <!-- ADMINISTRATION : MAHMOUD      -->
-        <!-- ============================== -->
-
-        <activity
-            android:name=".activities.admin.DashboardActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".activities.admin.PredictionActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".activities.admin.ResultatActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".activities.admin.ReservationsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".activities.admin.DetailReservationActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".activities.admin.StatistiquesActivity"
-            android:exported="false" />
-
-
-        <!-- ============================== -->
-        <!-- ESPACE CLIENT : MAHMOUD        -->
-        <!-- ============================== -->
-
-        <activity
-            android:name=".activities.client.ClientHomeActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".activities.client.BookingActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".activities.client.MesReservationsActivity"
-            android:exported="false" />
-
-
-        <!-- ============================== -->
-        <!-- BROADCAST RECEIVER : QAMAR    -->
-        <!-- ============================== -->
-
-        <receiver
-            android:name=".receivers.ReminderReceiver"
-            android:exported="false" />
-
+        <!-- Les 6 autres écrans : chacun doit être déclaré, sinon startActivity plante -->
+        <activity android:name=".DashboardActivity" android:exported="false" />
+        <activity android:name=".PredictionActivity" android:exported="false" />
+        <activity android:name=".ResultatActivity" android:exported="false" />
+        <activity android:name=".ReservationsActivity" android:exported="false" />
+        <activity android:name=".DetailReservationActivity" android:exported="false" />
+        <activity android:name=".StatistiquesActivity" android:exported="false" />
     </application>
 
 </manifest>

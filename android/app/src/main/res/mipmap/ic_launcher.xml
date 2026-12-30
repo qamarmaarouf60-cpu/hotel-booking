@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet      : Smart-Booking (Groupe 9)
+    Fichier     : mipmap/ic_launcher.xml
+    Responsable : MAAROUF Qamar
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/navy" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_launcher_premier_plan" />
+</layer-list>

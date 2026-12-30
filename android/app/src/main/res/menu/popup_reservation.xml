@@ -1,21 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <item
-        android:id="@+id/popupDetail"
-        android:title="@string/screens_voir_le_d_tail" />
-
-    <item
-        android:id="@+id/popupConfirm"
-        android:title="@string/screens_marquer_confirm_e" />
-
-    <item
-        android:id="@+id/popupCancel"
-        android:title="@string/screens_annuler" />
-
-    <item
-        android:id="@+id/popupDelete"
-        android:title="@string/screens_supprimer" />
-
+    <item android:id="@+id/popup_details" android:title="Voir le détail" />
+    <item android:id="@+id/popup_confirmer" android:title="Marquer confirmée" />
+    <item android:id="@+id/popup_supprimer" android:title="Supprimer" />
 </menu>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet      : Smart-Booking (Groupe 9)
+    Fichier     : drawable/ic_launcher_premier_plan.xml
+    Responsable : MAAROUF Qamar
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="33" android:translateY="31" android:scaleX="1.75" android:scaleY="1.75">
+        <path android:fillColor="#C6A15B"
+            android:pathData="M4,21V4.5C4,3.67 4.67,3 5.5,3h13c0.83,0 1.5,0.67 1.5,1.5V21h-5.5v-4h-5v4H4zM6.5,6v2h2.5V6H6.5zM10.75,6v2h2.5V6h-2.5zM15,6v2h2.5V6H15zM6.5,10v2h2.5v-2H6.5zM10.75,10v2h2.5v-2h-2.5zM15,10v2h2.5v-2H15zM6.5,14v2h2.5v-2H6.5zM15,14v2h2.5v-2H15z" />
+    </group>
+</vector>

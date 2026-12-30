@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Espacements : 4 / 8 / 12 / 16 / 20 / 24 / 32 -->
+    <dimen name="e4">4dp</dimen>
+    <dimen name="e8">8dp</dimen>
+    <dimen name="e12">12dp</dimen>
+    <dimen name="e16">16dp</dimen>
+    <dimen name="e20">20dp</dimen>
+    <dimen name="e24">24dp</dimen>
+    <dimen name="e32">32dp</dimen>
+    <dimen name="marge_ecran">20dp</dimen>
+    <dimen name="padding_carte">16dp</dimen>
+    <dimen name="espace_section">24dp</dimen>
+
+    <!-- Coins -->
+    <dimen name="coin_champ">12dp</dimen>
+    <dimen name="coin_bouton">12dp</dimen>
+    <dimen name="coin_carte">16dp</dimen>
+    <dimen name="coin_grande_carte">20dp</dimen>
+
+    <!-- Textes -->
+    <dimen name="t_titre">26sp</dimen>
+    <dimen name="t_section">18sp</dimen>
+    <dimen name="t_carte">16sp</dimen>
+    <dimen name="t_corps">14sp</dimen>
+    <dimen name="t_label">12sp</dimen>
+    <dimen name="t_stat">30sp</dimen>
+    <dimen name="t_bouton">15sp</dimen>
+
+    <dimen name="hauteur_bouton">52dp</dimen>
+    <dimen name="icone">24dp</dimen>
+    <dimen name="icone_pastille">40dp</dimen>
+</resources>

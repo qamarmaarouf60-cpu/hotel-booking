@@ -1,165 +1,148 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet : Smart-Booking (Groupe 9) · Écran 6 : détail d'une réservation -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/screenRoot"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/ivoire">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="@color/navy_fonce" app:cardElevation="0dp" app:cardPreventCornerOverlap="false" app:contentPadding="0dp" app:shapeAppearance="@style/Forme.EnteteBas" app:strokeWidth="0dp">
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+<ImageView android:layout_width="0dp" android:layout_height="0dp" android:importantForAccessibility="no" android:scaleType="centerCrop" android:src="@drawable/entete_couloir" app:layout_constraintBottom_toBottomOf="@id/entete" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+<View android:layout_width="0dp" android:layout_height="0dp" android:background="@drawable/voile_entete" app:layout_constraintBottom_toBottomOf="@id/entete" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+<LinearLayout android:id="@+id/entete" android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="44dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+<com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" style="@style/BarreOutils" android:background="@android:color/transparent" />
+<TextView android:id="@+id/tvNumero" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/marge_ecran" android:fontFamily="@font/poppins_semibold" android:textColor="@color/blanc" android:textSize="28sp" />
+<TextView android:id="@+id/tvClientHotel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/marge_ecran" android:textColor="@color/blanc_70" android:textSize="14sp" />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/marge_ecran" android:layout_marginTop="12dp" android:orientation="horizontal">
+<TextView android:id="@+id/tvRisque" style="@style/Badge" />
+<TextView android:id="@+id/tvStatut" style="@style/Badge" android:layout_marginStart="8dp" />
+<TextView android:id="@+id/tvDemo" style="@style/Badge" android:layout_marginStart="8dp" android:backgroundTint="@color/blanc_15" android:text="@string/demo" android:textColor="@color/or_clair" />
+</LinearLayout>
+</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-30dp" android:orientation="vertical" android:paddingStart="@dimen/marge_ecran" android:paddingEnd="@dimen/marge_ecran" android:paddingBottom="@dimen/e32">
+<com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<TextView style="@style/TitreCarte" android:text="@string/detail_apercu" app:drawableStartCompat="@drawable/ic_calendar_month" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+<TextView android:id="@+id/tvArrivee" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:textColor="@color/navy" android:textSize="18sp" />
+<TextView style="@style/Texte.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Arrivée" />
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+<TextView android:id="@+id/tvNuits" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:textColor="@color/navy" android:textSize="18sp" />
+<TextView style="@style/Texte.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nuits" />
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+<TextView android:id="@+id/tvAdultes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:textColor="@color/navy" android:textSize="18sp" />
+<TextView style="@style/Texte.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Adultes" />
+</LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+<TextView android:id="@+id/tvEnfants" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:textColor="@color/navy" android:textSize="18sp" />
+<TextView style="@style/Texte.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Enfants" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/sb_background">
-    <TextView
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/detail_prediction"
+    app:drawableStartCompat="@drawable/ic_insights" /><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+<com.emsi.smartbooking.ui.AnneauView android:id="@+id/anneau" android:layout_width="120dp" android:layout_height="120dp" />
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical">
+<TextView android:id="@+id/tvRisqueGrand" style="@style/Badge" android:textSize="12sp" />
+<TextView android:id="@+id/tvRecommandation" style="@style/Texte.Corps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="13sp" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/tvModele" style="@style/Texte.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textColor="@color/texte_discret" /></LinearLayout>
+</com.google.android.material.card.MaterialCardView><com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/detail_hotel"
+    app:drawableStartCompat="@drawable/ic_apartment" /><TableLayout android:id="@+id/tableHotel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:stretchColumns="1" /></LinearLayout>
+</com.google.android.material.card.MaterialCardView><com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/detail_infos"
+    app:drawableStartCompat="@drawable/ic_list_alt" /><TableLayout android:id="@+id/tableInfos" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:stretchColumns="1" /></LinearLayout>
+</com.google.android.material.card.MaterialCardView><com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/detail_statut"
+    app:drawableStartCompat="@drawable/ic_tune" /><TextView style="@style/LibelleChamp" android:text="@string/filtre_statut" />
+<Spinner android:id="@+id/spStatut" style="@style/ListeDeroulante" /><com.google.android.material.button.MaterialButton android:layout_height="@dimen/hauteur_bouton" android:id="@+id/btnEnregistrerStatut" style="@style/Bouton.Secondaire" android:layout_width="match_parent" android:layout_marginTop="14dp" android:text="@string/detail_enregistrer" app:icon="@drawable/ic_check_circle" app:iconGravity="textStart" /></LinearLayout>
+</com.google.android.material.card.MaterialCardView><com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/detail_rappel"
+    app:drawableStartCompat="@drawable/ic_phone_in_talk" /><TextView style="@style/Texte.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/detail_rappel_aide" /><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false"><com.google.android.material.textfield.TextInputLayout
+    android:id="@+id/tilDateRappel"
+    android:layout_width="0dp" android:layout_marginEnd="6dp"
+    android:layout_weight="1"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:hint="@string/detail_rappel_date"
+    app:startIconDrawable="@drawable/ic_event">
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etDateRappel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/sb_primary"
-        android:textColor="@color/sb_white"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:padding="17dp"
-        android:text="@string/screens_d_tail_de_la_r_servation"/>
-    <ProgressBar
-        android:id="@+id/screenProgress"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_gravity="center"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="6dp"
-        android:visibility="gone"
-        android:indeterminateTint="@color/sb_gold"/>
-    <ScrollView
+        android:inputType="none"
+        android:maxLines="1" android:focusable="false" android:clickable="true" android:cursorVisible="false" />
+</com.google.android.material.textfield.TextInputLayout><com.google.android.material.textfield.TextInputLayout
+    android:id="@+id/tilHeureRappel"
+    android:layout_width="0dp" android:layout_marginStart="6dp"
+    android:layout_weight="1"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:hint="@string/detail_rappel_heure"
+    app:startIconDrawable="@drawable/ic_schedule">
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etHeureRappel"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="20sp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/screens_informations"
-                    android:textStyle="bold"/>
-                <TableLayout
-                    android:id="@+id/detailTable"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:stretchColumns="1"/>
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="15sp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/screens_risque_d_annulation"
-                    android:textStyle="bold"/>
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="19sp"
-                    android:layout_marginBottom="8dp"
-                    android:id="@+id/detailRisk"
-                    android:text="@string/screens_aucune_pr_diction"
-                    android:textStyle="bold"/>
-            </LinearLayout>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/detailPredict"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="50dp"
-                android:layout_marginBottom="7dp"
-                android:background="@drawable/bg_button_gold"
-                app:backgroundTint="@null"
-                android:textColor="@color/sb_white"
-                android:textAllCaps="false"
-                android:textStyle="bold"
-                android:text="@string/screens_calculer_une_pr_diction"/>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/detailConfirm"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="50dp"
-                android:layout_marginBottom="7dp"
-                android:background="@drawable/bg_button_gold"
-                app:backgroundTint="@null"
-                android:textColor="@color/sb_white"
-                android:textAllCaps="false"
-                android:textStyle="bold"
-                android:text="@string/screens_confirmer_la_r_servation"/>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/detailComplete"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginBottom="7dp"
-                android:background="@drawable/bg_card"
-                app:backgroundTint="@null"
-                android:textColor="@color/sb_primary"
-                android:textAllCaps="false"
-                android:text="@string/screens_marquer_termin_e"/>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/detailCancel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginBottom="7dp"
-                android:background="@drawable/bg_card"
-                app:backgroundTint="@null"
-                android:textColor="@color/sb_primary"
-                android:textAllCaps="false"
-                android:text="@string/screens_annuler_la_r_servation"/>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/detailCall"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginBottom="7dp"
-                android:background="@drawable/bg_card"
-                app:backgroundTint="@null"
-                android:textColor="@color/sb_primary"
-                android:textAllCaps="false"
-                android:text="@string/screens_appeler_le_client"/>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/detailReminder"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginBottom="7dp"
-                android:background="@drawable/bg_card"
-                app:backgroundTint="@null"
-                android:textColor="@color/sb_primary"
-                android:textAllCaps="false"
-                android:text="@string/screens_planifier_un_rappel"/>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/detailBack"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginBottom="7dp"
-                android:background="@drawable/bg_card"
-                app:backgroundTint="@null"
-                android:textColor="@color/sb_primary"
-                android:textAllCaps="false"
-                android:text="@string/screens_retour"/>
-        </LinearLayout>
-    </ScrollView>
+        android:layout_height="wrap_content"
+        android:inputType="none"
+        android:maxLines="1" android:focusable="false" android:clickable="true" android:cursorVisible="false" />
+</com.google.android.material.textfield.TextInputLayout></LinearLayout><com.google.android.material.button.MaterialButton android:layout_height="@dimen/hauteur_bouton" android:id="@+id/btnRappel" android:layout_width="match_parent" android:layout_marginTop="14dp" android:text="@string/detail_rappel_bouton" app:icon="@drawable/ic_phone_in_talk" app:iconGravity="textStart" /><TextView android:id="@+id/tvRappels" style="@style/Texte.Secondaire" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_notifications" app:drawableTint="@color/or" /></LinearLayout>
+</com.google.android.material.card.MaterialCardView><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:orientation="horizontal">
+<com.google.android.material.button.MaterialButton android:layout_height="@dimen/hauteur_bouton" android:id="@+id/btnAnnulerResa" style="@style/Bouton.Danger" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="@string/detail_annuler_resa" app:icon="@drawable/ic_cancel" app:iconGravity="textStart" />
+<com.google.android.material.button.MaterialButton android:layout_height="@dimen/hauteur_bouton" android:id="@+id/btnConfirmer" style="@style/Bouton.Succes" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="6dp" android:text="@string/detail_confirmer" app:icon="@drawable/ic_check_circle" app:iconGravity="textStart" />
 </LinearLayout>
+<com.google.android.material.button.MaterialButton android:id="@+id/btnPredire" style="@style/Bouton.Secondaire" android:layout_width="match_parent" android:layout_height="@dimen/hauteur_bouton" android:layout_marginTop="10dp" android:text="@string/detail_predire" app:icon="@drawable/ic_insights" app:iconGravity="textStart" />
+<com.google.android.material.button.MaterialButton android:id="@+id/btnRetour" style="@style/Bouton.Texte" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="6dp" android:text="@string/retour" app:icon="@drawable/ic_arrow_back" app:iconGravity="textStart" />
+</LinearLayout>
+</LinearLayout>
+</ScrollView>

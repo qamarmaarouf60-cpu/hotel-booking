@@ -1,6 +1,19 @@
-<?xml version='1.0' encoding='utf-8'?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/menuStats" android:title="@string/screens_statistiques" />
-    <item android:id="@+id/menuAbout" android:title="@string/screens_propos" />
-    <item android:id="@+id/menuLogout" android:title="@string/screens_d_connexion" />
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet      : Smart-Booking (Groupe 9)
+    Fichier     : menu/menu_dashboard.xml
+    Responsable : CHEIKH Mahmoud
+    Rôle        : menu d'options de la Toolbar (Statistiques, À propos, Déconnexion)
+                  + icônes Notifications et Profil affichées seulement sur le tableau de bord
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/menu_notifications" android:icon="@drawable/ic_notifications"
+        android:title="Notifications" android:visible="false" app:iconTint="@color/blanc" app:showAsAction="always" />
+    <item android:id="@+id/menu_profil" android:icon="@drawable/ic_person"
+        android:title="Mon profil" android:visible="false" app:iconTint="@color/blanc" app:showAsAction="always" />
+    <item android:id="@+id/menu_dashboard" android:title="Tableau de bord" app:showAsAction="never" />
+    <item android:id="@+id/menu_statistiques" android:title="Statistiques" app:showAsAction="never" />
+    <item android:id="@+id/menu_a_propos" android:title="À propos" app:showAsAction="never" />
+    <item android:id="@+id/menu_deconnexion" android:title="Déconnexion" app:showAsAction="never" />
 </menu>

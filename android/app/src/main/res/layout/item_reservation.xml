@@ -1,37 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Une ligne de la ListView des réservations (et des alertes du tableau de bord) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:background="@drawable/bg_card"
-    android:padding="14dp">
+    android:paddingStart="@dimen/marge_ecran"
+    android:paddingTop="6dp"
+    android:paddingEnd="@dimen/marge_ecran"
+    android:paddingBottom="6dp">
 
-    <TextView
-        android:id="@+id/rowTitle"
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/sb_text_primary"
-        android:textSize="17sp"
-        android:layout_marginBottom="8dp"
-        android:textStyle="bold" />
+        android:duplicateParentState="true"
+        app:contentPadding="0dp">
 
-    <TextView
-        android:id="@+id/rowDetail"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/sb_text_secondary"
-        android:textSize="14sp"
-        android:layout_marginBottom="8dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/rowRisk"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/sb_text_primary"
-        android:textSize="15sp"
-        android:layout_marginBottom="8dp"
-        android:textStyle="bold" />
+            <!-- Liseré coloré selon le risque -->
+            <View
+                android:id="@+id/liseret"
+                android:layout_width="4dp"
+                android:layout_height="match_parent"
+                android:background="@color/danger" />
 
-</LinearLayout>
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvNumero"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:textColor="@color/navy"
+                        android:textSize="15sp"
+                        tools:text="#B00123" />
+
+                    <TextView
+                        android:id="@+id/tvDemo"
+                        style="@style/Badge"
+                        android:layout_marginStart="6dp"
+                        android:backgroundTint="@color/grille"
+                        android:text="@string/demo"
+                        android:textColor="@color/texte_secondaire"
+                        android:textSize="9sp" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/tvStatut"
+                        style="@style/Badge"
+                        tools:text="En attente" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvClient"
+                    style="@style/Texte.Corps"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/poppins_medium"
+                    tools:text="Ahmed Benali · City Hotel" />
+
+                <TextView
+                    android:id="@+id/tvInfos"
+                    style="@style/Texte.Secondaire"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:drawablePadding="6dp"
+                    tools:text="Arrivée 15/06/2017 · 4 nuits · 2 adultes, 1 enfant" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/barreRisque"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:max="100"
+                        app:indicatorColor="@color/danger"
+                        app:trackColor="@color/grille"
+                        app:trackStopIndicatorSize="0dp"
+                        app:trackCornerRadius="4dp"
+                        app:trackThickness="6dp" />
+
+                    <TextView
+                        android:id="@+id/tvProba"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:textColor="@color/texte"
+                        android:textSize="13sp"
+                        tools:text="82 %" />
+
+                    <TextView
+                        android:id="@+id/tvRisque"
+                        style="@style/Badge"
+                        android:layout_marginStart="8dp"
+                        tools:text="ÉLEVÉ" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_arrow_forward_ios"
+                app:tint="@color/texte_discret" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

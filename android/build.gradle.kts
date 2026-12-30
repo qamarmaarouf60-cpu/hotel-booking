@@ -1,4 +1,4 @@
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
+// Fichier de build du projet : déclare le plugin Android, appliqué dans app/build.gradle.kts
 plugins {
     alias(libs.plugins.android.application) apply false
 }

@@ -1,126 +1,350 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Smart-Booking (Groupe 9) · Écran 1 : connexion administrateur
+    Illustration de façade d'hôtel + voile bleu nuit, formulaire dans une carte ivoire.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/screenRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/sb_primary">
-    <ScrollView
-        android:layout_width="match_parent"
+    android:background="@color/navy_fonce">
+
+    <ImageView
+        android:id="@+id/ivFond"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true">
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/fond_lobby"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/voile_connexion"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:id="@+id/defilement"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:orientation="vertical"
-            android:padding="22dp"
-            android:gravity="center">
+            android:paddingStart="@dimen/e24"
+            android:paddingTop="56dp"
+            android:paddingEnd="@dimen/e24"
+            android:paddingBottom="@dimen/e32">
+
             <ImageView
-                android:layout_width="68dp"
-                android:layout_height="68dp"
-                android:src="@mipmap/ic_launcher"
-                android:contentDescription="@string/auth_logo_smart_booking"
-                android:layout_marginBottom="14dp"/>
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:contentDescription="@string/app_name"
+                android:elevation="6dp"
+                android:src="@drawable/ic_logo" />
+
             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/poppins_bold"
+                android:letterSpacing="0.12"
+                android:text="SMART-BOOKING"
+                android:textColor="@color/blanc"
+                android:textSize="24sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:letterSpacing="0.08"
+                android:text="@string/slogan"
+                android:textColor="@color/or_clair"
+                android:textSize="13sp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/carteConnexion"
+                style="@style/Carte.Grande"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/sb_gold_light"
-                android:textSize="30sp"
-                android:layout_marginBottom="8dp"
-                android:text="@string/auth_smart_booking"
-                android:textStyle="bold"
-                android:gravity="center"/>
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="@color/sb_white"
-                android:textSize="15sp"
-                android:layout_marginBottom="8dp"
-                android:text="@string/auth_gestion_intelligente_des_r_servations_h_teli_res"
-                android:gravity="center"/>
+                android:layout_marginTop="28dp"
+                android:maxWidth="460dp"
+                app:cardBackgroundColor="@color/ivoire"
+                app:cardElevation="8dp"
+                app:contentPadding="22dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Texte.Titre"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/login_titre"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        style="@style/Texte.Secondaire"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/login_sous_titre" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilIdentifiant"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:hint="@string/login_identifiant"
+                        app:startIconDrawable="@drawable/ic_mail">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etIdentifiant"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionNext"
+                            android:inputType="textEmailAddress"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilMotDePasse"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="@string/login_mot_de_passe"
+                        app:endIconMode="password_toggle"
+                        app:startIconDrawable="@drawable/ic_lock">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etMotDePasse"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionDone"
+                            android:inputType="textPassword"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbSouvenir"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/login_se_souvenir"
+                            android:textSize="13sp" />
+
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/tvOublie"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:text="@string/login_oublie"
+                            android:textColor="@color/or"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvErreur"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/badge_risque"
+                        android:backgroundTint="@color/danger_fond"
+                        android:drawablePadding="8dp"
+                        android:padding="10dp"
+                        android:text="@string/login_erreur"
+                        android:textColor="@color/danger"
+                        android:textSize="13sp"
+                        android:visibility="gone"
+                        app:drawableStartCompat="@drawable/ic_warning"
+                        app:drawableTint="@color/danger" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp">
+
+                        <com.google.android.material.button.MaterialButton android:layout_height="@dimen/hauteur_bouton"
+                            android:id="@+id/btnConnexion"
+                            android:layout_width="match_parent"
+                            android:text="@string/login_bouton" />
+
+                        <ProgressBar
+                            android:id="@+id/chargement"
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:layout_gravity="center"
+                            android:elevation="8dp"
+                            android:indeterminateTint="@color/blanc"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <TextView
+                        style="@style/Texte.Label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center"
+                        android:text="@string/login_demo"
+                        android:textColor="@color/texte_discret"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Ajouter un administrateur (validé par un admin existant) -->
             <LinearLayout
-                android:layout_width="match_parent"
+                android:id="@+id/lienInscription"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_lien_inscription"
+                android:gravity="center_horizontal"
+                android:minHeight="48dp"
                 android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp">
+                android:paddingStart="24dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="10dp">
+
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="24sp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/auth_connexion"
-                    android:textStyle="bold"
-                    android:gravity="center"/>
-                <EditText
-                    android:id="@+id/etUsername"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="52dp"
-                    android:background="@drawable/bg_input"
-                    android:layout_marginBottom="12dp"
-                    android:hint="@string/auth_identifiant"
-                    android:inputType="text"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="15sp"/>
-                <EditText
-                    android:id="@+id/etPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="52dp"
-                    android:background="@drawable/bg_input"
-                    android:layout_marginBottom="12dp"
-                    android:hint="@string/auth_mot_de_passe"
-                    android:inputType="textPassword"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="15sp"
-                    android:saveEnabled="false"/>
-                <CheckBox
-                    android:id="@+id/cbRemember"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:buttonTint="@color/sb_gold"
-                    android:text="@string/auth_se_souvenir_de_moi"
-                    android:layout_marginBottom="8dp"
-                    android:textColor="@color/sb_primary"/>
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnLogin"
-                    android:layout_width="match_parent"
+                    android:text="@string/login_pas_de_compte"
+                    android:textColor="@color/blanc_70"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:minHeight="50dp"
-                    android:layout_marginBottom="7dp"
-                    android:background="@drawable/bg_button_gold"
-                    app:backgroundTint="@null"
-                    android:textColor="@color/sb_white"
-                    android:textAllCaps="false"
-                    android:textStyle="bold"
-                    android:text="@string/auth_se_connecter"/>
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnRegister"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:layout_marginBottom="7dp"
-                    android:background="@drawable/bg_card"
-                    app:backgroundTint="@null"
-                    android:textColor="@color/sb_primary"
-                    android:textAllCaps="false"
-                    android:text="@string/auth_cr_er_un_compte"/>
-                <ProgressBar
-                    android:id="@+id/screenProgress"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginBottom="6dp"
-                    android:visibility="gone"
-                    android:indeterminateTint="@color/sb_gold"/>
+                    android:layout_marginTop="4dp"
+                    android:drawablePadding="6dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="@string/login_creer_compte"
+                    android:textColor="@color/or_clair"
+                    android:textSize="14sp"
+                    app:drawableStartCompat="@drawable/ic_person_add"
+                    app:drawableTint="@color/or_clair" />
             </LinearLayout>
+
+            <!-- Ajout d'un administrateur : même écran (LoginActivity), la carte de connexion est cachée -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/carteInscription"
+                style="@style/Carte.Grande"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/ivoire"
+                app:cardElevation="8dp"
+                app:contentPadding="22dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<TextView style="@style/Texte.Titre" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inscription_titre" android:textSize="22sp" />
+<TextView style="@style/Texte.Secondaire" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inscription_sous_titre" />
+<TextView style="@style/TitreCarte" android:layout_marginTop="16dp" android:text="@string/inscription_section_compte" app:drawableStartCompat="@drawable/ic_badge" /><com.google.android.material.textfield.TextInputLayout
+    android:id="@+id/tilNom"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:hint="@string/inscription_nom"
+    app:startIconDrawable="@drawable/ic_person">
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etNom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPersonName|textCapWords"
+        android:maxLines="1" />
+</com.google.android.material.textfield.TextInputLayout><com.google.android.material.textfield.TextInputLayout
+    android:id="@+id/tilEmail"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:hint="@string/inscription_email"
+    app:startIconDrawable="@drawable/ic_mail">
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textEmailAddress"
+        android:maxLines="1" />
+</com.google.android.material.textfield.TextInputLayout><com.google.android.material.textfield.TextInputLayout
+    android:id="@+id/tilNouvelIdentifiant"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:hint="@string/inscription_identifiant"
+    app:startIconDrawable="@drawable/ic_person_add">
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etNouvelIdentifiant"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="text"
+        android:maxLines="1" />
+</com.google.android.material.textfield.TextInputLayout><TextView style="@style/TitreCarte" android:layout_marginTop="20dp" android:text="@string/inscription_section_securite" app:drawableStartCompat="@drawable/ic_lock" /><com.google.android.material.textfield.TextInputLayout
+    android:id="@+id/tilMdp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:hint="@string/inscription_mdp"
+    app:startIconDrawable="@drawable/ic_lock"
+    app:endIconMode="password_toggle"
+    app:helperText="@string/inscription_mdp_aide">
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etMdp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPassword"
+        android:maxLines="1" />
+</com.google.android.material.textfield.TextInputLayout><com.google.android.material.textfield.TextInputLayout
+    android:id="@+id/tilConfirmation"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:hint="@string/inscription_confirmation"
+    app:startIconDrawable="@drawable/ic_lock"
+    app:endIconMode="password_toggle">
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etConfirmation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPassword"
+        android:maxLines="1" />
+</com.google.android.material.textfield.TextInputLayout><TextView android:id="@+id/tvErreurInscription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/badge_risque" android:backgroundTint="@color/danger_fond" android:padding="10dp" android:textColor="@color/danger" android:textSize="13sp" android:visibility="gone" />
+<FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+<com.google.android.material.button.MaterialButton android:id="@+id/btnCreer" android:layout_width="match_parent" android:layout_height="@dimen/hauteur_bouton" android:text="@string/inscription_bouton" app:icon="@drawable/ic_person_add" app:iconGravity="textStart" />
+<ProgressBar android:id="@+id/chargementInscription" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:elevation="8dp" android:indeterminateTint="@color/blanc" android:visibility="gone" />
+</FrameLayout>
+<com.google.android.material.button.MaterialButton android:id="@+id/btnRetourConnexion" style="@style/Bouton.Texte" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="6dp" android:text="@string/inscription_retour" app:icon="@drawable/ic_arrow_back" app:iconGravity="textStart" />
+</LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </ScrollView>
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
