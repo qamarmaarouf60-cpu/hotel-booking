@@ -40,21 +40,21 @@ d'annulation d'une réservation hôtelière ?
 
 ## 3. Technologies utilisées
 
-| Domaine | Technologies |
-|---|---|
-| Langage principal | Python |
-| Analyse des données | Pandas, NumPy, SciPy |
-| Visualisation | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn, XGBoost |
-| Sauvegarde des modèles | Joblib |
-| Expérimentation | Jupyter Notebook |
-| Backend | Django, Django REST Framework |
-| Frontend | React, JavaScript, HTML, CSS, Vite |
-| Authentification | JWT |
-| Base de données | SQLite |
-| Documentation API | Swagger, OpenAPI |
-| Tests | Pytest, Django Test |
-| Gestion des versions | Git, GitHub |
+| Domaine                | Technologies                       |
+| ---------------------- | ---------------------------------- |
+| Langage principal      | Python                             |
+| Analyse des données    | Pandas, NumPy, SciPy               |
+| Visualisation          | Matplotlib, Seaborn                |
+| Machine Learning       | Scikit-learn, XGBoost              |
+| Sauvegarde des modèles | Joblib                             |
+| Expérimentation        | Jupyter Notebook                   |
+| Backend                | Django, Django REST Framework      |
+| Frontend               | React, JavaScript, HTML, CSS, Vite |
+| Authentification       | JWT                                |
+| Base de données        | SQLite                             |
+| Documentation API      | Swagger, OpenAPI                   |
+| Tests                  | Pytest, Django Test                |
+| Gestion des versions   | Git, GitHub                        |
 
 ## 4. Architecture générale
 
@@ -152,11 +152,11 @@ hotel-booking/
 
 Le projet utilise trois fichiers principaux.
 
-| Dataset | Description |
-|---|---|
+| Dataset            | Description                                     |
+| ------------------ | ----------------------------------------------- |
 | hotel_bookings.csv | Données historiques des réservations hôtelières |
-| meteo-faro.csv | Données météorologiques de Faro |
-| meteo-Lisbon.csv | Données météorologiques de Lisbonne |
+| meteo-faro.csv     | Données météorologiques de Faro                 |
+| meteo-Lisbon.csv   | Données météorologiques de Lisbonne             |
 
 Les données météorologiques sont agrégées par journée
 et associées aux réservations selon la ville de l'hôtel
@@ -168,15 +168,15 @@ data/interim/Dataset_complete.csv
 
 ### Dimensions des données
 
-| Indicateur | Valeur |
-|---|---:|
-| Nombre de réservations initiales | 119 390 |
-| Nombre de colonnes après intégration | 38 |
-| Nombre de réservations après nettoyage | 87 396 |
-| Ensemble d'entraînement | 69 916 |
-| Ensemble de test | 17 480 |
-| Variables explicatives avant transformation | 29 |
-| Variables après transformation | 97 |
+| Indicateur                                  |  Valeur |
+| ------------------------------------------- | ------: |
+| Nombre de réservations initiales            | 119 390 |
+| Nombre de colonnes après intégration        |      38 |
+| Nombre de réservations après nettoyage      |  87 396 |
+| Ensemble d'entraînement                     |  69 916 |
+| Ensemble de test                            |  17 480 |
+| Variables explicatives avant transformation |      29 |
+| Variables après transformation              |      97 |
 
 La variable cible est `is_canceled`.
 
@@ -278,15 +278,15 @@ Les modèles sont évalués à l'aide des métriques suivantes :
 
 ### Résultats sur l'ensemble de test
 
-| Modèle | Accuracy | Precision | Recall | F1-score | ROC-AUC |
-|---|---:|---:|---:|---:|---:|
-| Logistic Regression | 75,82 % | 54,04 % | 80,50 % | 64,67 % | 85,12 % |
-| Decision Tree | 77,86 % | 56,62 % | 83,18 % | 67,38 % | 88,00 % |
-| Random Forest | 82,47 % | 64,72 % | 79,67 % | 71,42 % | 90,43 % |
-| KNN | 75,99 % | 56,85 % | 52,51 % | 54,59 % | 78,40 % |
-| SVM | 78,35 % | 57,23 % | 84,00 % | 68,08 % | 88,44 % |
-| Gradient Boosting | 80,08 % | 59,63 % | 85,27 % | 70,18 % | 90,06 % |
-| XGBoost | 81,86 % | 62,72 % | 83,83 % | 71,76 % | 90,88 % |
+| Modèle              | Accuracy | Precision |  Recall | F1-score | ROC-AUC |
+| ------------------- | -------: | --------: | ------: | -------: | ------: |
+| Logistic Regression |  75,82 % |   54,04 % | 80,50 % |  64,67 % | 85,12 % |
+| Decision Tree       |  77,86 % |   56,62 % | 83,18 % |  67,38 % | 88,00 % |
+| Random Forest       |  82,47 % |   64,72 % | 79,67 % |  71,42 % | 90,43 % |
+| KNN                 |  75,99 % |   56,85 % | 52,51 % |  54,59 % | 78,40 % |
+| SVM                 |  78,35 % |   57,23 % | 84,00 % |  68,08 % | 88,44 % |
+| Gradient Boosting   |  80,08 % |   59,63 % | 85,27 % |  70,18 % | 90,06 % |
+| XGBoost             |  81,86 % |   62,72 % | 83,83 % |  71,76 % | 90,88 % |
 
 ### Sélection du modèle final
 
@@ -331,23 +331,23 @@ une relation de causalité.
 
 ## 12. Organisation des notebooks
 
-| Notebook | Description |
-|---|---|
-| 01_integration.ipynb | Intégration des datasets |
-| 02_analyse_univariée.ipynb | Analyse univariée |
-| 03_analyse_bivariée.ipynb | Analyse bivariée |
-| 04_analyse_multivariee.ipynb | Analyse multivariée |
-| 05_preprocessing.ipynb | Nettoyage et prétraitement |
-| 06_model_logistic_regression.ipynb | Régression logistique |
-| 07_model_decision_tree.ipynb | Arbre de décision |
-| 08_model_random_forest.ipynb | Forêt aléatoire |
-| 09_model_knn.ipynb | KNN |
-| 10_model_svm.ipynb | SVM |
-| 11_model_gradient_boosting.ipynb | Gradient Boosting |
-| 12_model_xgboost.ipynb | XGBoost |
-| 13_hyperparameter_tuning.ipynb | Optimisation et synthèse des hyperparamètres |
-| 14_comparison_evaluation.ipynb | Comparaison et évaluation |
-| 15_model_interpretability.ipynb | Interprétation du modèle |
+| Notebook                           | Description                                  |
+| ---------------------------------- | -------------------------------------------- |
+| 01_integration.ipynb               | Intégration des datasets                     |
+| 02_analyse_univariée.ipynb         | Analyse univariée                            |
+| 03_analyse_bivariée.ipynb          | Analyse bivariée                             |
+| 04_analyse_multivariee.ipynb       | Analyse multivariée                          |
+| 05_preprocessing.ipynb             | Nettoyage et prétraitement                   |
+| 06_model_logistic_regression.ipynb | Régression logistique                        |
+| 07_model_decision_tree.ipynb       | Arbre de décision                            |
+| 08_model_random_forest.ipynb       | Forêt aléatoire                              |
+| 09_model_knn.ipynb                 | KNN                                          |
+| 10_model_svm.ipynb                 | SVM                                          |
+| 11_model_gradient_boosting.ipynb   | Gradient Boosting                            |
+| 12_model_xgboost.ipynb             | XGBoost                                      |
+| 13_hyperparameter_tuning.ipynb     | Optimisation et synthèse des hyperparamètres |
+| 14_comparison_evaluation.ipynb     | Comparaison et évaluation                    |
+| 15_model_interpretability.ipynb    | Interprétation du modèle                     |
 
 ## 13. Application web
 
@@ -403,10 +403,10 @@ leur consultation ultérieure.
 ## 14. Niveaux de risque
 
 | Probabilité estimée d'annulation | Niveau de risque |
-|---|---|
-| Inférieure à 30 % | Faible |
-| De 30 % à moins de 70 % | Moyen |
-| Supérieure ou égale à 70 % | Élevé |
+| -------------------------------- | ---------------- |
+| Inférieure à 30 %                | Faible           |
+| De 30 % à moins de 70 %          | Moyen            |
+| Supérieure ou égale à 70 %       | Élevé            |
 
 Ces seuils constituent des règles d'aide à la décision
 et non une garantie d'annulation.
@@ -541,11 +541,11 @@ et 46 tests backend Django.
 
 ### Résultats des tests automatisés
 
-| Module | Tests exécutés | Tests réussis |
-|---|---:|---:|
-| Machine Learning | 36 | 36 |
-| Backend Django | 46 | 46 |
-| Total | 82 | 82 |
+| Module           | Tests exécutés | Tests réussis |
+| ---------------- | -------------: | ------------: |
+| Machine Learning |             36 |            36 |
+| Backend Django   |             46 |            46 |
+| Total            |             82 |            82 |
 
 Taux de réussite : 100 %.
 
