@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Boîte de dialogue des filtres : hôtel, statut, date d'arrivée (Spinners) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp">
+
+    <TextView style="@style/LibelleChamp" android:layout_marginTop="4dp" android:text="@string/filtre_hotel" />
+    <Spinner android:id="@+id/spFiltreHotel" style="@style/ListeDeroulante" />
+
+    <TextView style="@style/LibelleChamp" android:text="@string/filtre_statut" />
+    <Spinner android:id="@+id/spFiltreStatut" style="@style/ListeDeroulante" />
+
+    <TextView style="@style/LibelleChamp" android:text="@string/filtre_date" />
+    <Spinner android:id="@+id/spFiltreDate" style="@style/ListeDeroulante" />
+</LinearLayout>

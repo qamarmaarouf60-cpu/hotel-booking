@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voile bleu nuit sur la photo de l'en-tête (texte blanc lisible) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="0" android:startColor="#F20B1830" android:centerColor="#D9102139" android:endColor="#99172B4D" />
+    
+</shape>

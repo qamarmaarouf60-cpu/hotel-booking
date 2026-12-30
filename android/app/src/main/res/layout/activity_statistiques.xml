@@ -1,124 +1,102 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Projet : Smart-Booking (Groupe 9) · Écran 7 : statistiques et analyses (vraies données du dataset) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/screenRoot"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/sb_background">
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/sb_primary"
-        android:textColor="@color/sb_white"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:padding="17dp"
-        android:text="@string/screens_statistiques"/>
-    <ProgressBar
-        android:id="@+id/screenProgress"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_gravity="center"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="6dp"
-        android:visibility="gone"
-        android:indeterminateTint="@color/sb_gold"/>
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="15sp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/screens_h_tel"
-                    android:textStyle="bold"/>
-                <Spinner
-                    android:id="@+id/statsHotel"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:layout_marginBottom="12dp"/>
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="15sp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/screens_ann_e"
-                    android:textStyle="bold"/>
-                <Spinner
-                    android:id="@+id/statsYear"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:layout_marginBottom="12dp"/>
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/statsRefresh"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="50dp"
-                    android:layout_marginBottom="7dp"
-                    android:background="@drawable/bg_button_gold"
-                    app:backgroundTint="@null"
-                    android:textColor="@color/sb_white"
-                    android:textAllCaps="false"
-                    android:textStyle="bold"
-                    android:text="@string/screens_afficher_les_statistiques"/>
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="16dp">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/sb_text_primary"
-                    android:textSize="20sp"
-                    android:layout_marginBottom="8dp"
-                    android:id="@+id/statsTotal"
-                    android:text="@string/screens_r_servations"
-                    android:textStyle="bold"/>
-                <HorizontalScrollView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-                    <TableLayout
-                        android:id="@+id/statsTable"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                </HorizontalScrollView>
-            </LinearLayout>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/statsBack"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:layout_marginBottom="7dp"
-                android:background="@drawable/bg_card"
-                app:backgroundTint="@null"
-                android:textColor="@color/sb_primary"
-                android:textAllCaps="false"
-                android:text="@string/screens_retour"/>
-        </LinearLayout>
-    </ScrollView>
+    android:background="@color/ivoire">
+<com.google.android.material.appbar.MaterialToolbar
+    android:id="@+id/toolbar"
+    style="@style/BarreOutils" />
+<ScrollView
+    android:id="@+id/defilement"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:fillViewport="true">
+<LinearLayout
+    android:id="@+id/contenu"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/marge_ecran"
+    android:paddingTop="@dimen/e16"
+    android:paddingEnd="@dimen/marge_ecran"
+    android:paddingBottom="@dimen/e32"><TextView style="@style/Texte.Titre" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/stats_titre" android:textSize="22sp" />
+<TextView style="@style/Texte.Secondaire" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/stats_sous_titre" /><com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:contentPadding="12dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<Spinner android:id="@+id/spHotelStats" style="@style/ListeDeroulante" android:layout_width="0dp" android:layout_weight="1.4" android:layout_marginEnd="6dp" />
+<Spinner android:id="@+id/spAnnee" style="@style/ListeDeroulante" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="6dp" />
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<TextView style="@style/Texte.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:drawablePadding="8dp" android:text="@string/stats_source" android:textColor="@color/texte_discret" app:drawableStartCompat="@drawable/ic_info" app:drawableTint="@color/texte_discret" />
+<TextView android:id="@+id/tvAucuneDonnee" style="@style/Texte.Secondaire" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_recommandation" android:padding="14dp" android:text="@string/stats_aucune_donnee" android:visibility="gone" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal" android:baselineAligned="false">
+<include android:id="@+id/kpiTotal" layout="@layout/vue_kpi" />
+<Space android:layout_width="12dp" android:layout_height="0dp" />
+<include android:id="@+id/kpiAnnulations" layout="@layout/vue_kpi" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal" android:baselineAligned="false">
+<include android:id="@+id/kpiTaux" layout="@layout/vue_kpi" />
+<Space android:layout_width="12dp" android:layout_height="0dp" />
+<include android:id="@+id/kpiMoyenne" layout="@layout/vue_kpi" />
+</LinearLayout>
+<com.google.android.material.card.MaterialCardView style="@style/Carte.Grande" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:contentPadding="18dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<TextView android:id="@+id/tvGraphResa" style="@style/Texte.CarteTitre" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+<TextView style="@style/Texte.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Touchez une barre pour voir la valeur" />
+<com.emsi.smartbooking.ui.GraphiqueView android:id="@+id/graphReservations" android:layout_width="match_parent" android:layout_height="210dp" android:layout_marginTop="10dp" />
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView><com.google.android.material.card.MaterialCardView style="@style/Carte.Grande" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" app:contentPadding="18dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<TextView android:id="@+id/tvGraphTaux" style="@style/Texte.CarteTitre" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+<TextView style="@style/Texte.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Touchez un point pour voir la valeur" />
+<com.emsi.smartbooking.ui.GraphiqueView android:id="@+id/graphTaux" android:layout_width="match_parent" android:layout_height="190dp" android:layout_marginTop="10dp" />
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView><com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/stats_comparaison"
+    app:drawableStartCompat="@drawable/ic_bar_chart" /><TextView android:id="@+id/tvComparaisonAide" style="@style/Texte.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" /><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView style="@style/Texte.Valeur" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="City Hotel (Lisbonne)" />
+<TextView android:id="@+id/tvTauxCity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:textColor="@color/navy" android:textSize="15sp" />
+</LinearLayout>
+<com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/barreCity" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:max="100" app:trackColor="@color/grille" app:trackStopIndicatorSize="0dp" app:trackCornerRadius="6dp" app:trackThickness="12dp" />
+</LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView style="@style/Texte.Valeur" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Resort Hotel (Faro)" />
+<TextView android:id="@+id/tvTauxResort" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:textColor="@color/navy" android:textSize="15sp" />
+</LinearLayout>
+<com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/barreResort" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:max="100" app:trackColor="@color/grille" app:trackStopIndicatorSize="0dp" app:trackCornerRadius="6dp" app:trackThickness="12dp" />
+</LinearLayout></LinearLayout>
+</com.google.android.material.card.MaterialCardView><com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/TitreCarte"
+    android:text="@string/stats_tableau"
+    app:drawableStartCompat="@drawable/ic_list_alt" /><HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+<TableLayout android:id="@+id/tableMois" android:layout_width="wrap_content" android:layout_height="wrap_content">
+<TableRow android:background="@drawable/bg_entete_tableau">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:gravity="start" android:paddingStart="10dp" android:paddingTop="10dp" android:paddingEnd="10dp" android:paddingBottom="10dp" android:text="@string/stats_col_mois" android:textColor="@color/blanc" android:textSize="12sp" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:gravity="end" android:paddingStart="10dp" android:paddingTop="10dp" android:paddingEnd="10dp" android:paddingBottom="10dp" android:text="@string/stats_col_resa" android:textColor="@color/blanc" android:textSize="12sp" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:gravity="end" android:paddingStart="10dp" android:paddingTop="10dp" android:paddingEnd="10dp" android:paddingBottom="10dp" android:text="@string/stats_col_annul" android:textColor="@color/blanc" android:textSize="12sp" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:gravity="end" android:paddingStart="10dp" android:paddingTop="10dp" android:paddingEnd="10dp" android:paddingBottom="10dp" android:text="@string/stats_col_taux" android:textColor="@color/blanc" android:textSize="12sp" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:gravity="end" android:paddingStart="10dp" android:paddingTop="10dp" android:paddingEnd="10dp" android:paddingBottom="10dp" android:text="@string/stats_col_temp" android:textColor="@color/blanc" android:textSize="12sp" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/poppins_semibold" android:gravity="end" android:paddingStart="10dp" android:paddingTop="10dp" android:paddingEnd="10dp" android:paddingBottom="10dp" android:text="@string/stats_col_pluie" android:textColor="@color/blanc" android:textSize="12sp" />
+</TableRow>
+</TableLayout>
+</HorizontalScrollView></LinearLayout>
+</com.google.android.material.card.MaterialCardView></LinearLayout>
+</ScrollView>
 </LinearLayout>

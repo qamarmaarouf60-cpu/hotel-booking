@@ -1,3 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet      : Smart-Booking (Groupe 9)
+    Fichier     : values/strings.xml
+    Responsable : MAAROUF Qamar
+-->
 <resources>
-    <string name="app_name">SmartBooking</string>
+    <string name="app_name">Smart-Booking</string>
+    <string name="slogan">Gestion hôtelière intelligente</string>
+    <string name="ok">OK</string>
+    <string name="annuler">Annuler</string>
+    <string name="enregistrer">Enregistrer</string>
+    <string name="fermer">Fermer</string>
+    <string name="retour">Retour</string>
+    <string name="demo">DÉMO</string>
+
+    <!-- Connexion -->
+    <string name="login_titre">Bon retour</string>
+    <string name="login_sous_titre">Connectez-vous à votre espace</string>
+    <string name="login_identifiant">Identifiant</string>
+    <string name="login_mot_de_passe">Mot de passe</string>
+    <string name="login_se_souvenir">Se souvenir de moi</string>
+    <string name="login_oublie">Mot de passe oublié ?</string>
+    <string name="login_bouton">SE CONNECTER</string>
+    <string name="login_creer_compte">Créer un compte client</string>
+    <string name="login_pas_de_compte">Nouveau client ?</string>
+    <string name="login_demo">Gestionnaire : admin · Client : créez votre compte</string>
+    <string name="login_erreur_vide">Champ obligatoire</string>
+    <string name="login_toast_vide">Saisissez votre identifiant et votre mot de passe</string>
+    <string name="login_erreur">Identifiant ou mot de passe incorrect</string>
+    <string name="login_oublie_titre">Mot de passe oublié</string>
+    <string name="login_oublie_texte">Pour des raisons de sécurité, le mot de passe ne peut pas être récupéré. Demandez à un autre administrateur de vous créer un nouveau compte, ou changez votre mot de passe depuis votre profil une fois connecté.</string>
+
+    <!-- Inscription d\'un administrateur -->
+    <string name="inscription_titre">Créer un compte client</string>
+    <string name="inscription_sous_titre">Pour réserver une chambre en ligne</string>
+    <string name="inscription_section_compte">Informations du compte</string>
+    <string name="inscription_section_securite">Mot de passe</string>
+    <string name="inscription_section_validation">Validation par un administrateur</string>
+    <string name="inscription_validation_aide">Un administrateur déjà inscrit doit confirmer la création avec ses propres identifiants.</string>
+    <string name="inscription_nom">Nom complet</string>
+    <string name="inscription_email">E-mail</string>
+    <string name="inscription_identifiant">Identifiant</string>
+    <string name="inscription_role">Rôle</string>
+    <string name="inscription_hotel">Hôtel</string>
+    <string name="inscription_mdp">Mot de passe</string>
+    <string name="inscription_mdp_aide">Au moins 8 caractères, pas trop simple</string>
+    <string name="inscription_confirmation">Confirmer le mot de passe</string>
+    <string name="inscription_admin_identifiant">Identifiant de l\'administrateur</string>
+    <string name="inscription_admin_mdp">Mot de passe de l\'administrateur</string>
+    <string name="inscription_bouton">CRÉER LE COMPTE</string>
+    <string name="inscription_retour">Retour à la connexion</string>
+    <string name="inscription_ok">Compte créé pour %1$s. Il peut maintenant se connecter.</string>
+
+    <!-- Tableau de bord -->
+    <string name="dashboard_apercu">Voici l\'aperçu de votre hôtel.</string>
+    <string name="dashboard_kpi">Indicateurs clés</string>
+    <string name="kpi_total">Réservations</string>
+    <string name="kpi_taux">Taux d\'annulation</string>
+    <string name="kpi_risque">Risque élevé</string>
+    <string name="kpi_confirmees">Confirmées</string>
+    <string name="kpi_attente">En attente</string>
+    <string name="graph_reservations_titre">Réservations par mois</string>
+    <string name="graph_reservations_sous_titre">Activité de l\'année %1$s · données réelles du dataset</string>
+    <string name="graph_annulations_titre">Évolution des annulations</string>
+    <string name="graph_annulations_sous_titre">Taux d\'annulation mensuel · %1$s</string>
+    <string name="dashboard_alertes">Réservations à surveiller</string>
+    <string name="dashboard_alertes_vide">Aucune réservation à risque élevé ou moyen. Tout va bien.</string>
+    <string name="dashboard_recentes">Prochaines arrivées</string>
+    <string name="dashboard_actions">Actions rapides</string>
+    <string name="voir_tout">Tout voir</string>
+    <string name="voir_details">Voir les détails</string>
+    <string name="action_prediction">Nouvelle prédiction</string>
+    <string name="action_prediction_desc">Analyser le risque d\'une réservation</string>
+    <string name="action_reservations">Réservations</string>
+    <string name="action_reservations_desc">Gérer et suivre les réservations</string>
+    <string name="action_statistiques">Statistiques</string>
+    <string name="action_statistiques_desc">Performances de l\'hôtel</string>
+    <string name="notifications_titre">Notifications</string>
+    <string name="profil_titre">Mon profil</string>
+    <string name="profil_changer_mdp">Changer le mot de passe</string>
+    <string name="profil_ancien">Mot de passe actuel</string>
+    <string name="profil_nouveau">Nouveau mot de passe</string>
+    <string name="profil_mdp_ok">Mot de passe modifié</string>
+    <string name="profil_mdp_erreur">Mot de passe actuel incorrect</string>
+
+    <!-- Prédiction -->
+    <string name="prediction_titre">Nouvelle prédiction</string>
+    <string name="prediction_sous_titre">Risque d\'annulation d\'une réservation avec le Gradient Boosting</string>
+    <string name="section_client">Client</string>
+    <string name="section_hotel">Informations de l\'hôtel</string>
+    <string name="section_sejour">Informations du séjour</string>
+    <string name="section_voyageurs">Informations des voyageurs</string>
+    <string name="section_depot">Dépôt de garantie</string>
+    <string name="section_marche">Informations commerciales</string>
+    <string name="champ_nom">Nom du client</string>
+    <string name="champ_hotel">Hôtel</string>
+    <string name="champ_date">Date d\'arrivée</string>
+    <string name="champ_date_aide">Le délai avant l\'arrivée est calculé à partir d\'aujourd\'hui</string>
+    <string name="champ_nuits_semaine">Nuits en semaine</string>
+    <string name="champ_nuits_weekend">Nuits de week-end</string>
+    <string name="champ_prix">Prix moyen / nuit (€)</string>
+    <string name="champ_demandes">Demandes spéciales</string>
+    <string name="champ_adultes">Adultes</string>
+    <string name="champ_enfants">Enfants</string>
+    <string name="champ_fidele">Client fidèle (déjà venu)</string>
+    <string name="champ_deja_annule">A déjà annulé une réservation</string>
+    <string name="champ_segment">Segment de marché</string>
+    <string name="champ_pays">Pays du client</string>
+    <string name="champ_parking">Place de parking demandée</string>
+    <string name="prediction_bouton">PRÉDIRE L\'ANNULATION</string>
+    <string name="prediction_calcul">Analyse en cours…</string>
+    <string name="prediction_modele">Modèle : Gradient Boosting (notebook 11), le meilleur en validation croisée. Django calcule les 21 autres variables à partir de la réservation.</string>
+    <string name="erreur_obligatoire">Champ obligatoire</string>
+    <string name="erreur_nombre">Nombre entier positif</string>
+    <string name="erreur_date">Choisissez la date d\'arrivée</string>
+    <string name="erreur_nuits">Au moins une nuit</string>
+    <string name="erreur_adultes">Au moins un adulte</string>
+    <string name="erreur_prix">Prix entre 1 et 1000 €</string>
+    <string name="erreur_formulaire">Corrigez les champs en rouge</string>
+
+    <!-- Résultat -->
+    <string name="resultat_titre">Résultat de la prédiction</string>
+    <string name="resultat_sous_titre">Analyse du risque d\'annulation</string>
+    <string name="resultat_probabilite">Probabilité d\'annulation</string>
+    <string name="resultat_recommandation">Action recommandée</string>
+    <string name="resultat_raisons_hausse">Ce qui compte le plus pour le modèle</string>
+    <string name="resultat_raisons_baisse">Le modèle utilisé</string>
+    <string name="resultat_resume">Résumé de la réservation</string>
+    <string name="resultat_enregistrer">VOIR LA RÉSERVATION</string>
+    <string name="resultat_modifier">MODIFIER</string>
+    <string name="resultat_nouvelle">Nouvelle prédiction</string>
+    <string name="resultat_confirmer_titre">Enregistrer la réservation ?</string>
+    <string name="resultat_confirmer_message">La réservation de %1$s et sa prédiction (%2$d %%) seront ajoutées à la liste.</string>
+    <string name="resultat_enregistree">Réservation %1$s enregistrée</string>
+
+    <!-- Réservations -->
+    <string name="reservations_titre">Réservations</string>
+    <string name="reservations_sous_titre">Gérer et suivre les réservations</string>
+    <string name="reservations_recherche">Rechercher par n°, hôtel ou client</string>
+    <string name="reservations_filtres">Filtres</string>
+    <string name="reservations_nombre">%1$d réservation(s)</string>
+    <string name="reservations_vide">Aucune réservation trouvée</string>
+    <string name="reservations_vide_aide">Modifiez la recherche ou effacez les filtres.</string>
+    <string name="reservations_effacer">Effacer les filtres</string>
+    <string name="reservations_demo_note">Les réservations marquées DÉMO sont des exemples fictifs créés à partir de lignes du dataset (pas de vrais clients).</string>
+    <string name="filtre_hotel">Hôtel</string>
+    <string name="filtre_statut">Statut</string>
+    <string name="filtre_date">Date d\'arrivée</string>
+    <string name="filtre_appliquer">APPLIQUER</string>
+    <string name="supprimer_titre">Supprimer la réservation ?</string>
+    <string name="supprimer_message">La réservation %1$s, sa prédiction et ses rappels seront supprimés définitivement.</string>
+    <string name="supprimer">Supprimer</string>
+    <string name="reservation_supprimee">Réservation supprimée</string>
+    <string name="statut_modifie">Statut : %1$s</string>
+
+    <!-- Détail -->
+    <string name="detail_apercu">Aperçu de la réservation</string>
+    <string name="detail_hotel">Informations de l\'hôtel</string>
+    <string name="detail_infos">Informations de la réservation</string>
+    <string name="detail_prediction">Prédiction</string>
+    <string name="detail_statut">Gestion du statut</string>
+    <string name="detail_rappel">Planifier un rappel client</string>
+    <string name="detail_rappel_aide">Le rappel est enregistré dans la réservation (pas de notification automatique dans cette version).</string>
+    <string name="detail_rappel_date">Date</string>
+    <string name="detail_rappel_heure">Heure</string>
+    <string name="detail_rappel_bouton">PLANIFIER LE RAPPEL</string>
+    <string name="detail_rappel_ok">Rappel planifié le %1$s à %2$s</string>
+    <string name="detail_rappel_erreur">Choisissez la date et l\'heure</string>
+    <string name="detail_rappels_aucun">Aucun rappel planifié</string>
+    <string name="detail_confirmer">Confirmer</string>
+    <string name="detail_annuler_resa">Annuler</string>
+    <string name="detail_enregistrer">Enregistrer</string>
+    <string name="detail_introuvable">Réservation introuvable</string>
+
+    <!-- Statistiques -->
+    <string name="stats_titre">Statistiques et analyses</string>
+    <string name="stats_sous_titre">Performances de l\'hôtel</string>
+    <string name="stats_source">Données réelles du dataset Hotel Booking Demand (2015-2017) et météo de Lisbonne / Faro.</string>
+    <string name="stats_total">Réservations</string>
+    <string name="stats_annulations">Annulations</string>
+    <string name="stats_taux">Taux d\'annulation</string>
+    <string name="stats_moyenne">Moyenne / mois</string>
+    <string name="stats_graph_resa">Réservations mensuelles</string>
+    <string name="stats_graph_taux">Taux d\'annulation mensuel</string>
+    <string name="stats_comparaison">Comparaison des hôtels</string>
+    <string name="stats_comparaison_aide">Taux d\'annulation sur l\'année choisie</string>
+    <string name="stats_tableau">Tableau mensuel</string>
+    <string name="stats_col_mois">Mois</string>
+    <string name="stats_col_resa">Résa.</string>
+    <string name="stats_col_annul">Annul.</string>
+    <string name="stats_col_taux">Taux</string>
+    <string name="stats_col_temp">Temp.</string>
+    <string name="stats_col_pluie">Jours de pluie</string>
+    <string name="stats_aucune_donnee">Pas de données pour ce choix (le dataset couvre juillet 2015 à août 2017).</string>
+
+    <!-- Menu -->
+    <string name="deconnexion">Déconnexion</string>
+    <string name="deconnexion_titre">Se déconnecter ?</string>
+    <string name="deconnexion_message">Vous devrez saisir à nouveau vos identifiants.</string>
+    <string name="a_propos_titre">À propos de Smart-Booking</string>
+    <string name="a_propos_texte">Smart-Booking aide les hôtels à prévoir les annulations grâce au Machine Learning.\n\nProjet EMSI 4IIR · Groupe 9\nCHEIKH Mahmoud · MAAROUF Qamar · MOUNTASSIR Ikram\n\nApplication Android + serveur Django (API REST).\nModèle : Gradient Boosting entraîné sur le dataset Hotel Booking Demand.</string>
+    <string name="section_reservation">Réservation</string>
+    <string name="champ_reservation">Réservation active</string>
+    <string name="prediction_auto">Dates, nuits, voyageurs, prix, dépôt, parking, historique du client et météo : calculés par Django.</string>
+    <string name="champ_type_client">Type de client</string>
+    <string name="champ_agence">Agence de voyage</string>
+    <string name="champ_repas">Formule repas</string>
+    <string name="champ_chambre">Type de chambre réservé</string>
+    <string name="detail_predire">CALCULER UNE PRÉDICTION</string>
+    <string name="client_sous_titre">Espace client</string>
+    <string name="client_bonjour">Bonjour,</string>
+    <string name="client_nouvelle">NOUVELLE RÉSERVATION</string>
+    <string name="client_mes_reservations">Mes réservations</string>
+    <string name="client_vide">Aucune réservation pour le moment.</string>
+    <string name="client_annuler">Annuler la réservation</string>
+    <string name="reserver_titre">Nouvelle réservation</string>
+    <string name="reserver_confirmer">Confirmer la réservation ?</string>
+    <string name="reserver_bouton">RÉSERVER</string>
+    <string name="reserver_chercher">VOIR LES CHAMBRES LIBRES</string>
+    <string name="champ_arrivee">Arrivée</string>
+    <string name="champ_depart">Départ</string>
+    <string name="champ_bebes">Bébés</string>
+    <string name="champ_demandes_texte">Demandes particulières (facultatif)</string>
+    <string name="section_chambre">Chambre</string>
+    <string name="champ_chambre_libre">Chambre disponible</string>
+    <string name="erreur_depart">Le départ doit être après l\'arrivée</string>
 </resources>
